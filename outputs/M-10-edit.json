@@ -1,28 +1,106 @@
 {
   "id": "M-10-edit",
   "route": "layered",
-  "route_reason": "This is an illustrated scene with exact measurements and an angle drawn on top, so the right-triangle overlay must be exact while the background is illustrated.",
-  "must_show": "A tall vertical tower standing on flat ground, with the observer's line of sight rising from a point on the ground to the top of the tower. The 20 m base distance along the ground and the 60° angle of elevation are marked. The tower's height is not labelled.",
+  "route_reason": "The question describes a realistic scene (a tower on the ground) with exact measurements (20 m, 60°) that must be drawn as a right-triangle figure on top of the background.",
+  "must_show": "A tower standing vertically on flat ground, with a 20 m distance marked along the ground from its foot to the observer's point, a line of sight from the observer up to the top of the tower, and the 60° angle of elevation marked at the observer's point.",
   "must_not_show": [
-    "the height of the tower",
-    "the answer 20√3 m or any option value"
+    "the tower's height or the answer 20√3 m",
+    "the height value written on the tower",
+    "the options 10√3 m, 20 m, 20√3 m or 40 m",
+    "any person standing at the observer's point"
   ],
   "spec": {
-    "overlay": "right_triangle",
-    "scene": "A tall tower standing upright on flat green ground under a clear sky, with a few small trees nearby and a person standing on the ground some distance away from the tower's foot, viewed from the side.",
+    "view": "side",
+    "scene": "A flat green field of grass under a clear blue sky, with a few distant trees on the horizon and no buildings in the foreground.",
     "style": "flat, colourful children's book illustration",
-    "background": "edit",
+    "background": "drawn",
     "units": "m",
-    "unknown": "height",
-    "vertical_object": "tower",
-    "target": "top of the tower",
-    "dashed": true,
-    "base": 20,
-    "height": null,
-    "slant": null,
-    "angle": 60
+    "points": [
+      "O",
+      "F",
+      "T"
+    ],
+    "ground": [
+      "O",
+      "F"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "O",
+          "F"
+        ],
+        "value": 20,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "F",
+          "O",
+          "T"
+        ],
+        "value": 60,
+        "show": true
+      },
+      {
+        "type": "vertical",
+        "points": [
+          "F",
+          "T"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "F",
+          "T"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "O",
+          "T"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "O",
+          "F"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "tower",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "medium",
+        "extends_above": false
+      }
+    ],
+    "line_objects": [
+      "tower"
+    ],
+    "show_point_names": false
   },
-  "attempts": 2,
+  "attempts": 3,
   "attempt_log": [
     {
       "attempt": 1,
@@ -34,17 +112,22 @@
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the height worked out from the figure is 34.64, matching the answer '20√3 m'"
+            "detail": "the unknown worked out from the figure is 34.64, matching the answer '20√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -54,7 +137,7 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -71,48 +154,141 @@
           {
             "name": "layout_clean",
             "result": "pass",
-            "detail": "the layout had no text or lines, and fitted the picture"
+            "detail": "the sketch had no text or lines"
           },
           {
             "name": "best_candidate",
             "result": "pass",
-            "detail": "candidate 1: keeps the layout (+0.21), illustrated (detail +0.09); candidate 2: keeps the layout (+0.21), illustrated (detail +0.04)"
+            "detail": "candidate 1: zoom 0.86, shift (+0.5, +2.0), furthest object 2.9 units off, illustrated (detail 0.18); candidate 2: zoom 0.80, shift (+1.5, -2.5), furthest object 3.0 units off, illustrated (detail 0.26)"
           },
           {
-            "name": "structure_kept",
+            "name": "scene_aligned",
             "result": "pass",
-            "detail": "the scene kept the layout's regions in place (98% matched)",
+            "detail": "the editing model zoomed 0.86 times and shifted by (+0.5, +2.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (85%)",
             "fix": "redraw"
           },
           {
             "name": "scene_illustrated",
             "result": "pass",
-            "detail": "the scene added detail over the sketch (+0.09)",
+            "detail": "the scene added detail over the sketch (0.18)",
             "fix": "redraw"
           },
           {
-            "name": "target_kept",
+            "name": "anchors_in_place",
+            "result": "fail",
+            "detail": "these objects are not where the figure needs them: tower (2.9 units); at most 2 allowed",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.039321600000000005
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
             "result": "pass",
-            "detail": "the scene kept the top of the tower in place (91% matched)",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 34.64, matching the answer '20√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.87, shift (+11.5, -11.5), furthest object 3.0 units off, illustrated (detail 0.21); candidate 2: zoom 0.83, shift (-1.0, -1.0), furthest object 2.0 units off, illustrated (detail 0.19)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.83 times and shifted by (-1.0, -1.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (75%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.19)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: tower 2.0, ground line 0.0)",
             "fix": "redraw"
           },
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A tall orange cylinder stands on a green grassy field on the right side of the image. The background is a plain light blue sky.",
+            "detail": "A pixel-art scene shows three brick pillars with dark brown caps, a bare tree, and a tall rectangular orange-brown block on green grass under a blue sky. There are no towers, people, animals, lines, arrows, or measurements visible.",
             "fix": "redraw",
-            "cost": 0.0002434
+            "cost": 0.00017230000000000001
           },
           {
             "name": "object_correct",
             "result": "fail",
-            "detail": "the scene does not clearly show a tower",
+            "detail": "the scene does not clearly show: ['tower']",
             "fix": "redraw"
           },
           {
             "name": "no_extra_objects",
             "result": "pass",
-            "detail": "the scene has none of the objects the code draws itself",
+            "detail": "the scene has none of the things the code draws itself",
             "fix": "redraw"
           },
           {
@@ -123,18 +299,18 @@
           },
           {
             "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: ['The tall orange rectangle may be read as a tower-like block, though it is a plain rectangle', 'The pillars are drawn as plain columns with rounded tops, which is an unusual form']",
             "fix": "redraw"
           }
         ],
-        "cost": 0.0002434,
+        "cost": 0.00017230000000000001,
         "redraw": true
       },
-      "cost_usd": 0.039565
+      "cost_usd": 0.039493900000000005
     },
     {
-      "attempt": 2,
+      "attempt": 3,
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
@@ -143,17 +319,22 @@
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the height worked out from the figure is 34.64, matching the answer '20√3 m'"
+            "detail": "the unknown worked out from the figure is 34.64, matching the answer '20√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -163,101 +344,16 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
-          },
-          {
-            "name": "safety",
-            "result": "pass",
-            "detail": "the safety checker did not flag the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "scene_not_blank",
-            "result": "pass",
-            "detail": "the scene is a real picture",
-            "fix": "redraw"
-          },
-          {
-            "name": "layout_clean",
-            "result": "pass",
-            "detail": "the layout had no text or lines, and fitted the picture"
-          },
-          {
-            "name": "best_candidate",
-            "result": "pass",
-            "detail": "candidate 1: keeps the layout (+0.15), illustrated (detail +0.14); candidate 2: keeps the layout (+0.19), illustrated (detail +0.07)"
-          },
-          {
-            "name": "structure_kept",
-            "result": "pass",
-            "detail": "the scene kept the layout's regions in place (97% matched)",
-            "fix": "redraw"
-          },
-          {
-            "name": "scene_illustrated",
-            "result": "pass",
-            "detail": "the scene added detail over the sketch (+0.14)",
-            "fix": "redraw"
-          },
-          {
-            "name": "target_kept",
-            "result": "pass",
-            "detail": "the scene kept the top of the tower in place (85% matched)",
-            "fix": "redraw"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "A tall orange stone tower with small arched windows stands on a grassy green hill under a light blue sky with scattered white clouds. The tower is the main subject, placed on the right side of the scene.",
-            "fix": "redraw",
-            "cost": 0.0002134
-          },
-          {
-            "name": "object_correct",
-            "result": "pass",
-            "detail": "the scene shows a tower",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_extra_objects",
-            "result": "pass",
-            "detail": "the scene has none of the objects the code draws itself",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_text_in_scene",
-            "result": "pass",
-            "detail": "the judge sees no text in the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
-            "fix": "redraw"
-          },
-          {
-            "name": "target_correct",
-            "result": "pass",
-            "detail": "the judge sees a top of the tower where it should be: The image shows the upper section of a square orange tower with narrow arched windows and a flat top against a blue sky.",
-            "fix": "redraw",
-            "cost": 9e-05
-          },
-          {
-            "name": "reaches_target",
-            "result": "pass",
-            "detail": "the dashed red line ends at the top of the tower: The dashed red line ends at the upper-left part of the tower, right at its top edge, where the solid red line begins.",
-            "fix": "redraw",
-            "cost": 0.00015319999999999998
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           }
         ],
-        "cost": 0.0004566,
+        "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.03977820000000001
+      "cost_usd": 0.0
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.079343
+  "cost_usd": 0.078816
 }

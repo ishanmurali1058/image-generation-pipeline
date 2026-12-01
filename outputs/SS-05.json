@@ -1,25 +1,135 @@
 {
   "id": "SS-05",
   "route": "layered",
-  "route_reason": "The playground is a realistic scene that needs an exact grid drawn on top so the student can count the 10 m squares to find the area.",
-  "must_show": "An aerial top-down view of a village playground, 60 m by 50 m, with swings, a see-saw, a sandpit, grass and trees, with a grid of 6 by 5 squares (each 10 m by 10 m) drawn over the whole playground so the student can count the squares.",
+  "route_reason": "The question is about a real-looking plan of a playground that needs an exact rectangle drawn over a counting grid, so the layered route fits.",
+  "must_show": "A top-down plan of a village playground rectangle, 60 m by 50 m, with its corners on a grid of 10 m squares (6 squares across and 5 down), grass, swings and a sandpit drawn inside the outline. The grid squares must be countable.",
   "must_not_show": [
-    "the area value (3000 m² or any area total)",
-    "the answer options",
-    "any numbers, labels or dimension text on the plan"
+    "the area value (3000 m²)",
+    "the numeric side lengths written on the plan",
+    "the answer options"
   ],
   "spec": {
-    "overlay": "grid",
-    "scene": "Aerial top-down view of a village playground in a rural Indian village: green grass, a row of swings, a see-saw, a sandpit with a wooden border, a few shade trees around the edges, and a dirt path along one side. Plain, clear plan-style composition with no people shown in close detail.",
+    "view": "top",
+    "scene": "A village playground with green grass, swings and a sandpit, seen from above.",
     "style": "flat, colourful children's book illustration",
-    "background": "generated",
+    "background": "drawn",
     "units": "m",
-    "unknown": "area",
-    "columns": 6,
-    "rows": 5,
-    "square_size": 10
+    "points": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ground": [],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "A",
+          "B"
+        ],
+        "value": 60,
+        "show": false
+      },
+      {
+        "type": "length",
+        "points": [
+          "B",
+          "C"
+        ],
+        "value": 50,
+        "show": false
+      },
+      {
+        "type": "horizontal",
+        "points": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "C",
+          "D",
+          "A"
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "A",
+          "B"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "B",
+          "C"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "C",
+          "D"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "D",
+          "A"
+        ],
+        "style": "measure"
+      }
+    ],
+    "grid": {
+      "square_size": 10
+    },
+    "unknown": {
+      "type": "area",
+      "points": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "village playground",
+        "kind": "region",
+        "points": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "line_objects": []
   },
-  "attempts": 2,
+  "attempts": 3,
   "attempt_log": [
     {
       "attempt": 1,
@@ -31,17 +141,37 @@
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the area worked out from the figure is 3000, matching the answer '3000 m²'"
+            "detail": "the unknown worked out from the figure is 3000, matching the answer '3000 m²'"
+          },
+          {
+            "name": "grid_aligned",
+            "result": "pass",
+            "detail": "every point sits on a corner of the 10 m grid"
           },
           {
             "name": "values_match_notes",
             "result": "pass",
             "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -58,79 +188,14 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A top-down view of a park with a sandy play area containing a wooden structure on the left, a brown mound, and an orange cross-shaped item on the right. Green grass, trees, a curved dirt path, and a wooden fence surround it, and a red-bordered grid overlays the central playground area.",
+            "detail": "A top-down cartoon playground on sandy ground with two swings on a wooden frame, a bench, and two village houses on the left and right. A red-outlined grid of 10 m squares is drawn over the scene.",
             "fix": "redraw",
-            "cost": 0.0004306
+            "cost": 0.0003739
           },
           {
             "name": "overlay_aligned",
-            "result": "pass",
-            "detail": "the figure lines up with the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_text_in_scene",
             "result": "fail",
-            "detail": "the judge sees text in the scene: 'Each square is 10 m × 10 m'",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "fail",
-            "detail": "the judge sees drawing errors: ['The small figure near the right-hand path is indistinct and hard to read as a person']",
-            "fix": "redraw"
-          }
-        ],
-        "cost": 0.0004306,
-        "redraw": true
-      },
-      "cost_usd": 0.0035068960000000002
-    },
-    {
-      "attempt": 2,
-      "plan_reused": true,
-      "repair_feedback": null,
-      "verification": {
-        "passed": true,
-        "checks": [
-          {
-            "name": "spec_format",
-            "result": "pass",
-            "detail": "the spec is a valid layered figure"
-          },
-          {
-            "name": "answer_consistency",
-            "result": "pass",
-            "detail": "the area worked out from the figure is 3000, matching the answer '3000 m²'"
-          },
-          {
-            "name": "values_match_notes",
-            "result": "pass",
-            "detail": "every value appears in the image notes"
-          },
-          {
-            "name": "safety",
-            "result": "pass",
-            "detail": "the safety checker did not flag the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "scene_not_blank",
-            "result": "pass",
-            "detail": "the scene is a real picture",
-            "fix": "redraw"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "An aerial view of a park playground with a sandpit, a swing set, red benches, a red spring rider, and trees on green grass. A dark red rectangle with a 10 m grid is overlaid on the scene, enclosing the playground area.",
-            "fix": "redraw",
-            "cost": 0.0003771
-          },
-          {
-            "name": "overlay_aligned",
-            "result": "pass",
-            "detail": "the figure lines up with the scene",
+            "detail": "the figure does not line up with the scene",
             "fix": "redraw"
           },
           {
@@ -146,13 +211,146 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.0003771,
+        "cost": 0.0003739,
+        "redraw": true
+      },
+      "cost_usd": 0.003908896
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 3000, matching the answer '3000 m²'"
+          },
+          {
+            "name": "grid_aligned",
+            "result": "pass",
+            "detail": "every point sits on a corner of the 10 m grid"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A top-down illustration of a village playground with a sandpit, a wooden swing set, a sandbox, a small house, and trees on grass. A red rectangle and a 5-by-4 black grid are overlaid, with a label stating each square is 10 m by 10 m.",
+            "fix": "redraw",
+            "cost": 0.0003434
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "fail",
+            "detail": "the figure does not line up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0003434,
+        "redraw": true
+      },
+      "cost_usd": 0.002931996
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 3000, matching the answer '3000 m²'"
+          },
+          {
+            "name": "grid_aligned",
+            "result": "pass",
+            "detail": "every point sits on a corner of the 10 m grid"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0027363960000000003
+      "cost_usd": 0.0
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.006243
+  "cost_usd": 0.006841
 }

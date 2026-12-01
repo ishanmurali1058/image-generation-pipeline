@@ -1,30 +1,105 @@
 {
   "id": "M-11-edit",
   "route": "layered",
-  "route_reason": "The question is a realistic scene (a kite in a park) that needs exact measurements, a 60° angle and a 30 m height drawn on top, which is a right triangle overlay.",
-  "must_show": "A park scene with green grass, trees and a clear blue sky with clouds, plus a right-triangle overlay: the ground line, a vertical line up to the kite at height 30 m, and a straight string from the ground to the kite with its 60° angle to the ground marked. The string's length is not labelled.",
+  "route_reason": "The question describes a realistic park scene with a kite, and the student must measure an exact triangle (height, angle and hypotenuse) drawn on top of it.",
+  "must_show": "A sunny park with grass and trees, a kite high in the sky above a flat ground line, and a straight string running from a ground point up to the kite. The vertical height from the kite down to the ground is marked as 30 m, the right angle at the foot of the height is marked, and the 60° angle between the string and the ground is marked. The string's length is not labelled.",
   "must_not_show": [
     "the length of the string",
     "the value 20√3",
-    "any of the answer options",
-    "any text, numbers or labels in the picture"
+    "the answer option values",
+    "any label or measurement on the string"
   ],
   "spec": {
-    "overlay": "right_triangle",
-    "scene": "A sunny park with green grass, several leafy trees and a few flowers on the ground, a clear blue sky with soft white clouds, and a child standing on the grass at the left edge looking up. The sky is otherwise empty, with no kite drawn in the scene.",
+    "view": "side",
+    "scene": "A sunny park with green grass, a few trees and a clear blue sky, with a colourful kite flying high above the ground.",
     "style": "flat, colourful children's book illustration",
-    "background": "drawn",
+    "background": "edit",
     "units": "m",
-    "unknown": "slant",
-    "vertical_object": "kite",
-    "target": null,
-    "dashed": false,
-    "base": null,
-    "height": 30,
-    "slant": null,
-    "angle": 60
+    "points": [
+      "G",
+      "F",
+      "K"
+    ],
+    "ground": [
+      "G",
+      "F"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "K",
+          "F"
+        ],
+        "value": 30,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "K",
+          "F",
+          "G"
+        ],
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "K",
+          "G",
+          "F"
+        ],
+        "value": 60,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "G",
+          "K"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "K",
+          "F"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "G",
+          "F"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "G",
+        "K"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "kite",
+        "kind": "point",
+        "points": [
+          "K"
+        ]
+      }
+    ],
+    "line_objects": [
+      "string"
+    ],
+    "show_point_names": false
   },
-  "attempts": 3,
+  "attempts": 2,
   "attempt_log": [
     {
       "attempt": 1,
@@ -36,17 +111,22 @@
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown slant has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
+            "detail": "the unknown worked out from the figure is 34.64, matching the answer '20√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -56,7 +136,7 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -73,29 +153,34 @@
           {
             "name": "layout_clean",
             "result": "pass",
-            "detail": "the layout had no text or lines, and fitted the picture"
+            "detail": "the sketch had no text or lines"
           },
           {
             "name": "best_candidate",
             "result": "pass",
-            "detail": "candidate 1: does not keep the layout (-0.07), too close to the sketch (detail +0.02); candidate 2: does not keep the layout (-0.18), illustrated (detail +0.04)"
+            "detail": "candidate 1: zoom 0.99, shift (-6.0, +3.0), furthest object 2.3 units off, illustrated (detail 0.37); candidate 2: zoom 1.05, shift (-4.0, +0.5), furthest object 3.0 units off, illustrated (detail 0.28)"
           },
           {
-            "name": "structure_kept",
+            "name": "scene_aligned",
             "result": "pass",
-            "detail": "the scene kept the layout's regions in place (99% matched)",
+            "detail": "the editing model zoomed 0.99 times and shifted by (-6.0, +3.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (88%)",
             "fix": "redraw"
           },
           {
             "name": "scene_illustrated",
-            "result": "fail",
-            "detail": "the scene is too close to the flat sketch to look illustrated (+0.02); the model barely changed the sketch",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.37)",
             "fix": "redraw"
           },
           {
-            "name": "target_kept",
+            "name": "anchors_in_place",
             "result": "fail",
-            "detail": "the scene did not keep the kite in place (63% matched, 70% needed)",
+            "detail": "these objects are not where the figure needs them: kite (2.3 units); at most 2 allowed",
             "fix": "redraw"
           }
         ],
@@ -109,22 +194,27 @@
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
-        "passed": false,
+        "passed": true,
         "checks": [
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown slant has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
+            "detail": "the unknown worked out from the figure is 34.64, matching the answer '20√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -134,7 +224,7 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -151,77 +241,89 @@
           {
             "name": "layout_clean",
             "result": "pass",
-            "detail": "the layout had no text or lines, and fitted the picture"
+            "detail": "the sketch had no text or lines"
           },
           {
             "name": "best_candidate",
             "result": "pass",
-            "detail": "candidate 1: does not keep the layout (-0.16), illustrated (detail +0.08); candidate 2: does not keep the layout (-0.17), illustrated (detail +0.04)"
+            "detail": "candidate 1: zoom 0.95, shift (-2.5, +3.0), furthest object 1.5 units off, illustrated (detail 0.34); candidate 2: zoom 0.95, shift (-7.0, +1.5), furthest object 4.0 units off, illustrated (detail 0.31)"
           },
           {
-            "name": "structure_kept",
+            "name": "scene_aligned",
             "result": "pass",
-            "detail": "the scene kept the layout's regions in place (93% matched)",
+            "detail": "the editing model zoomed 0.95 times and shifted by (-2.5, +3.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (86%)",
             "fix": "redraw"
           },
           {
             "name": "scene_illustrated",
             "result": "pass",
-            "detail": "the scene added detail over the sketch (+0.08)",
+            "detail": "the scene added detail over the sketch (0.34)",
             "fix": "redraw"
           },
           {
-            "name": "target_kept",
-            "result": "fail",
-            "detail": "the scene did not keep the kite in place (54% matched, 70% needed)",
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: kite 1.3, ground line 1.5)",
             "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A red and yellow kite with ribbon tails flies in a bright blue sky over a grassy meadow. Brick houses with red and blue roofs stand on stone stilt platforms, with green trees in the background.",
+            "fix": "redraw",
+            "cost": 0.0002652
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows kite",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the things the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchor_correct",
+            "result": "pass",
+            "detail": "the judge sees the kite where it should be: The picture shows a red and yellow diamond-shaped kite with tails flying in a blue sky.",
+            "fix": "redraw",
+            "cost": 4.1700000000000004e-05
+          },
+          {
+            "name": "reaches_target",
+            "result": "pass",
+            "detail": "the thick brown line ends at the kite: The top end of the brown diagonal line sits on the red body of the kite, so it touches it.",
+            "fix": "redraw",
+            "cost": 0.0001839
           }
         ],
-        "cost": 0.0,
-        "redraw": true
-      },
-      "cost_usd": 0.039321600000000005
-    },
-    {
-      "attempt": 3,
-      "plan_reused": true,
-      "repair_feedback": null,
-      "verification": {
-        "passed": true,
-        "checks": [
-          {
-            "name": "spec_format",
-            "result": "pass",
-            "detail": "the spec is a valid layered figure"
-          },
-          {
-            "name": "unknown_hidden",
-            "result": "pass",
-            "detail": "the unknown slant has no value, so it is labelled '?'"
-          },
-          {
-            "name": "answer_consistency",
-            "result": "pass",
-            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
-          },
-          {
-            "name": "values_match_notes",
-            "result": "pass",
-            "detail": "every value appears in the image notes"
-          },
-          {
-            "name": "drawn_matches_spec",
-            "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
-          }
-        ],
-        "cost": 0.0,
+        "cost": 0.0004908,
         "redraw": false
       },
-      "cost_usd": 0.0
+      "cost_usd": 0.039812400000000005
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.078643
+  "cost_usd": 0.079134
 }

@@ -1,52 +1,133 @@
 {
   "id": "M-03",
   "route": "layered",
-  "route_reason": "The question asks for a height from a ladder, wall and ground, so it needs a realistic scene with exact measured values (10 m and 60°) drawn on top.",
-  "must_show": "A brick wall standing upright on flat ground, with a ladder leaning against the wall. The ladder's length is marked as 10 m and the 60° angle between the ladder and the ground is marked at the base. The height where the ladder touches the wall is not labelled.",
+  "route_reason": "The question describes an illustrated real scene (a wall and ladder) with an exact right-triangle figure that needs its measured length and angle drawn precisely.",
+  "must_show": "A brick wall standing vertically on flat green grass under a clear blue sky, with a 10 m ladder leaning from the ground against the wall, its length of 10 m labelled and the 60° angle between the ladder and the ground marked. The height up the wall is not labelled.",
   "must_not_show": [
     "the height of the ladder on the wall",
-    "the answer 5√3 m",
-    "the answer options",
-    "any value for the height on the wall"
+    "the value 5√3 m or any other answer value",
+    "the height label on the wall"
   ],
   "spec": {
-    "overlay": "right_triangle",
-    "scene": "A plain brick wall standing upright on flat grass ground, with a clear blue sky behind it. No ladder in the scene.",
+    "view": "side",
+    "scene": "A brick wall standing upright on flat green grass under a clear blue sky.",
     "style": "flat, colourful children's book illustration",
-    "background": "generated",
+    "background": "drawn",
     "units": "m",
-    "unknown": "height",
-    "vertical_object": "brick wall",
-    "target": null,
-    "dashed": false,
-    "base": null,
-    "height": null,
-    "slant": 10,
-    "angle": 60
+    "points": [
+      "F",
+      "G",
+      "T"
+    ],
+    "ground": [
+      "F",
+      "G"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "G",
+          "T"
+        ],
+        "value": 10,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "T",
+          "G",
+          "F"
+        ],
+        "value": 60,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "T",
+          "F",
+          "G"
+        ],
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "G",
+          "T"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "F",
+          "T"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "G",
+          "F"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "brick wall",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "wide",
+        "extends_above": true
+      }
+    ],
+    "line_objects": [
+      "ladder"
+    ]
   },
-  "attempts": 1,
+  "attempts": 3,
   "attempt_log": [
     {
       "attempt": 1,
       "plan_reused": false,
       "repair_feedback": null,
       "verification": {
-        "passed": true,
+        "passed": false,
         "checks": [
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
+            "detail": "the unknown worked out from the figure is 8.66, matching the answer '5√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -56,7 +137,7 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -73,9 +154,9 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A cartoon scene shows a brick column on a grassy field with a ladder leaning against its left face, and a brown ladder-length line runs from the ground to the top of the wall. A red right triangle, with a 60° angle at the ground and a right-angle mark at the wall base, is overlaid on the scene, with a large brick wall at the far right.",
+            "detail": "A brown ladder leans against a tall red brick wall on a grassy hill, forming a right triangle with the ground. Red measurement lines trace the ground and the wall's left edge, with a right-angle marker at the base, a 60° angle, and a 10 m label on the ladder.",
             "fix": "redraw",
-            "cost": 0.00037410000000000004
+            "cost": 0.0002775
           },
           {
             "name": "overlay_aligned",
@@ -94,15 +175,152 @@
             "result": "pass",
             "detail": "the judge sees no drawing errors",
             "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown line does not end at the brick wall: The thick brown line's lower end is at the bottom-left, around x=80, while the brick wall begins at about x=165 on the right, so they don't touch.",
+            "fix": "redraw",
+            "cost": 0.0001411
           }
         ],
-        "cost": 0.00037410000000000004,
+        "cost": 0.0004186,
+        "redraw": true
+      },
+      "cost_usd": 0.003860596
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A brown hypotenuse labeled 10 m rises from the grass at a 60° angle to a red vertical line that runs along the left edge of a brick wall, forming a right triangle with a red ground line. The wall sits on the grass beside the triangle, with its top edge at roughly the height of the triangle's apex.",
+            "fix": "redraw",
+            "cost": 0.000247
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown line does not end at the brick wall: There is no brick wall in the image; the brown line's upper end meets the red vertical line against a plain blue sky.",
+            "fix": "redraw",
+            "cost": 0.0001046
+          }
+        ],
+        "cost": 0.0003516,
+        "redraw": true
+      },
+      "cost_usd": 0.0028017960000000005
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0035708960000000005
+      "cost_usd": 0.0
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.003571
+  "cost_usd": 0.006662
 }

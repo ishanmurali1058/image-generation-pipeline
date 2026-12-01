@@ -1,0 +1,357 @@
+{
+  "id": "L-02-edit",
+  "route": "layered",
+  "route_reason": "The question is a realistic scene (lighthouse and boat) with an exact angle of depression and height that must be drawn on top of the scene.",
+  "must_show": "A lighthouse of height 75 m standing on a shore, with its top T, foot F, and a horizontal dashed sight line from T to H. A boat B on the sea, with the 30° angle of depression between the horizontal line and the sight line to the boat. The 75 m height is labelled. The distance FB is not labelled.",
+  "must_not_show": [
+    "the distance from the boat to the foot of the lighthouse (FB)",
+    "the answer 75√3 m or any other option value",
+    "the value of TH"
+  ],
+  "spec": {
+    "view": "side",
+    "scene": "A tall white lighthouse with a red top on a rocky shore, with calm blue sea in front and a small boat on the water to the right, under a clear sky.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "points": [
+      "T",
+      "F",
+      "B",
+      "H"
+    ],
+    "ground": [
+      "F",
+      "B"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "T",
+          "F"
+        ],
+        "value": 75,
+        "show": true
+      },
+      {
+        "type": "horizontal",
+        "points": [
+          "T",
+          "H"
+        ]
+      },
+      {
+        "type": "length",
+        "points": [
+          "T",
+          "H"
+        ],
+        "value": 20,
+        "show": false
+      },
+      {
+        "type": "angle",
+        "points": [
+          "H",
+          "T",
+          "B"
+        ],
+        "value": 30,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "T",
+          "F",
+          "B"
+        ],
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "T",
+          "F"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "T",
+          "H"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "T",
+          "B"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "F",
+          "B"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "B"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "lighthouse",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "medium",
+        "extends_above": true
+      },
+      {
+        "object": "boat",
+        "kind": "point",
+        "points": [
+          "B"
+        ]
+      }
+    ],
+    "line_objects": []
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 129.9, matching the answer '75√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.79, shift (+10.5, +7.5), furthest object 4.2 units off, illustrated (detail 0.23); candidate 2: zoom 1.19, shift (+10.0, +5.5), furthest object 4.0 units off, illustrated (detail 0.23)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 1.19 times and shifted by (+10.0, +5.5) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (65%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.23)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "fail",
+            "detail": "these objects are not where the figure needs them: ground line (4.0 units); at most 2 allowed",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.039321600000000005
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 129.9, matching the answer '75√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.78, shift (+10.5, +10.5), furthest object 4.0 units off, illustrated (detail 0.21); candidate 2: zoom 0.81, shift (-10.0, +5.0), furthest object 4.4 units off, illustrated (detail 0.25)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.78 times and shifted by (+10.5, +10.5) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (75%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.21)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "fail",
+            "detail": "these objects are not where the figure needs them: lighthouse (3.4 units), ground line (4.0 units); at most 2 allowed",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.039321600000000005
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 129.9, matching the answer '75√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.078643
+}

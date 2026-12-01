@@ -1,20 +1,22 @@
 {
   "id": "M-15",
   "route": "template",
-  "route_reason": "The student must count the balloons in the picture, and only the template route can draw an exact number of objects.",
-  "must_show": "A child holding exactly 9 clearly visible, separate balloons, arranged so each one is easy to count.",
+  "route_reason": "The student must count the balloons in the picture, and only the template route can draw an exact number of separate objects.",
+  "must_show": "A child holding exactly 9 separate balloons, all clearly visible and easy to count, with no overlapping balloons.",
   "must_not_show": [
-    "the number of balloons left after 3 burst (6)",
-    "any burst balloons or popped marks",
-    "the answer options 5, 6, 7 or 9 as text"
+    "the number 6",
+    "the answer to how many balloons are left",
+    "any numbers, words or labels in the picture",
+    "any balloons beyond the 9 counted"
   ],
   "spec": {
     "object": "balloon",
     "count": 9,
-    "arrangement": "held in one child's hand by their strings, fanned out so each balloon is separate and countable",
-    "style": "flat, colourful children's book illustration",
-    "background": "plain light background with no other objects",
-    "text_or_numbers": "none"
+    "arrangement": "held in one child's hand, spread out and not overlapping",
+    "holder": "a child standing on plain ground",
+    "background": "plain light background",
+    "style": "simple, clear style suitable for a school paper",
+    "labels": []
   },
   "attempts": 1,
   "attempt_log": [
@@ -34,12 +36,12 @@
         "cost": 0.0,
         "retryable": false
       },
-      "cost_usd": 0.0005026000000000001
+      "cost_usd": 0.0007125
     }
   ],
   "status": "flagged",
   "flag_reason": [
     "route 'template' is not built yet"
   ],
-  "cost_usd": 0.000503
+  "cost_usd": 0.000713
 }

@@ -1,12 +1,11 @@
 {
   "id": "M-04",
   "route": "chart",
-  "route_reason": "The question asks the student to read bar heights and add them, so the image must be an exact bar graph.",
-  "must_show": "A vertical bar graph titled 'Bicycles made per day' with four bars for Monday (40), Tuesday (55), Wednesday (35) and Thursday (50). The y-axis runs from 0 to 60 in steps of 10, labelled 'Number of bicycles', and the x-axis is labelled 'Day'.",
+  "route_reason": "The question asks the student to read and add bar values, so the image must be an exact bar graph.",
+  "must_show": "A bar graph titled 'Bicycles made per day' with four bars for Monday, Tuesday, Wednesday and Thursday, heights 40, 55, 35 and 50, on a y-axis from 0 to 60 in steps of 10.",
   "must_not_show": [
     "the total of 180",
-    "the answer options 160, 170, 180 or 190",
-    "any calculated sum"
+    "the answer options"
   ],
   "spec": {
     "chart_type": "bar",
@@ -77,10 +76,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0005822000000000001
+      "cost_usd": 0.0007096
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000582
+  "cost_usd": 0.00071
 }

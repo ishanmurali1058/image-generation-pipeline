@@ -1,7 +1,7 @@
 {
   "id": "M-02",
   "route": "geometry",
-  "route_reason": "This is a plain triangle with only lines, points and angle markings, which is exactly what the geometry route draws.",
+  "route_reason": "This is a plain triangle with angles given, which the geometry route draws exactly from the spec.",
   "must_show": "Triangle ABC with vertices A, B and C labelled, angle A marked as 50 degrees, angle B marked as 65 degrees, and angle C marked with a question mark.",
   "must_not_show": [
     "the value of angle C (65 degrees)",
@@ -75,10 +75,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.00041160000000000003
+      "cost_usd": 0.0005835
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000412
+  "cost_usd": 0.000584
 }

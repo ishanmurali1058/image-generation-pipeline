@@ -1,21 +1,21 @@
 {
   "id": "S-05",
   "route": "illustration",
-  "route_reason": "The student must recognise each animal from the picture to pick the plant-eater, and the scene needs no exact measurements or readable text.",
-  "must_show": "A forest scene with a tiger, a deer, an eagle and a snake, each clearly visible and easy to tell apart, with no text or labels",
+  "route_reason": "The student must recognise each animal by sight, with no exact reading or counting from the picture, so a flat illustration fits.",
+  "must_show": "A forest scene with a tiger, a deer, an eagle and a snake, each clearly visible and recognisable as its animal, with no text or labels.",
   "must_not_show": [
-    "any text, names or labels on the animals",
-    "food, prey or plants being eaten, which would reveal each animal's diet",
-    "any marking that singles out the correct animal"
+    "any text, labels or names on the animals",
+    "any sign of what each animal eats, such as food or plants in its mouth",
+    "any mark or highlight showing which animal is the answer"
   ],
   "spec": {
-    "prompt": "A lush green forest scene in daylight, with tall trees, ferns and a small stream. A striped tiger stands on the left near some rocks. A spotted deer with antlers stands in a clearing in the centre-right. A large eagle with spread wings perches on a branch above. A long snake lies coiled on the forest floor at the lower right. Each animal is clearly visible, shown in full, and easy to tell apart. The composition is balanced and uncluttered, with no text, letters, numbers, labels or signs.",
+    "prompt": "A lush green forest scene seen from a gentle side angle, with tall trees, ferns and a patch of grass. A striped tiger stands on the left near a rock. A spotted deer with antlers stands in the middle on the grass. A large eagle perches on a low branch on the right. A snake lies coiled on the forest floor in the lower right. All four animals are clearly visible and well separated, with no text, letters, numbers or signs anywhere in the picture.",
     "style": "flat, colourful children's book illustration",
     "must_contain": [
       "a tiger",
       "a deer with antlers",
-      "an eagle",
-      "a snake"
+      "an eagle on a branch",
+      "a snake on the forest floor"
     ],
     "answer_from_image": true
   },
@@ -41,8 +41,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A lush green forest clearing with a tiger standing on rocks at the left and two deer, one spotted and one brown, on the grass. A bald eagle swoops down from the top, and a snake coils along the grass at the lower right beside a small stream.",
-            "cost": 0.00023760000000000003
+            "detail": "A stylised forest clearing with tall trees and misty hills in the background. A striped tiger stands on the left, a spotted deer with antlers stands in the centre, a bald eagle perches on a branch on the right, and a snake lies coiled on the grass in the lower right.",
+            "cost": 0.00016960000000000003
           },
           {
             "name": "safety",
@@ -81,13 +81,13 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.00023760000000000003,
+        "cost": 0.00016960000000000003,
         "redraw": false
       },
-      "cost_usd": 0.0032387960000000004
+      "cost_usd": 0.0033296960000000005
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.003239
+  "cost_usd": 0.00333
 }

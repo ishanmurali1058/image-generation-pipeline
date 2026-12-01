@@ -400,5 +400,65 @@
     "answer": "Kerala",
     "image_notes": "Outline map of India with Tamil Nadu labelled and Kerala shaded but not labelled.",
     "source": "Written for this project, on a topic from NCERT Class 6 Social Science (geography of India)"
+  },
+  {
+    "id": "L-01",
+    "subject": "Math",
+    "grade": 10,
+    "question": "The angles of elevation of the top of a tower from two points on the ground on the same side of it, 20 m apart, are 30° and 60°. Find the height of the tower.",
+    "options": [
+      "10 m",
+      "10√3 m",
+      "20 m",
+      "20√3 m"
+    ],
+    "answer": "10√3 m",
+    "image_notes": "Illustrated tower on flat ground. Two observation points on the same side of the tower, 20 m apart, with dashed lines of sight to the top of the tower and the angles of elevation 30° (farther point) and 60° (nearer point) marked. The tower's height not labelled.",
+    "source": "Adapted from NCERT Class 10 Mathematics, Some Applications of Trigonometry (wording and values changed)"
+  },
+  {
+    "id": "L-02",
+    "subject": "Math",
+    "grade": 10,
+    "question": "From the top of a 75 m high lighthouse, the angle of depression of a boat at sea is 30°. How far is the boat from the foot of the lighthouse?",
+    "options": [
+      "75 m",
+      "25√3 m",
+      "75√3 m",
+      "150 m"
+    ],
+    "answer": "75√3 m",
+    "image_notes": "Illustrated lighthouse on the shore and a boat at sea. The lighthouse's height (75 m), a horizontal dashed line from its top, and the 30° angle of depression to the boat marked. The distance from the boat to the foot of the lighthouse not labelled.",
+    "source": "Adapted from NCERT Class 10 Mathematics, Some Applications of Trigonometry (wording and values changed)"
+  },
+  {
+    "id": "L-03",
+    "subject": "Math",
+    "grade": 8,
+    "question": "A square garden has sides of 20 m. A circular pond of radius 7 m is in the middle of it. Find the area of the garden not covered by the pond. (Use π = 22/7)",
+    "options": [
+      "154 m²",
+      "246 m²",
+      "254 m²",
+      "400 m²"
+    ],
+    "answer": "246 m²",
+    "image_notes": "A square garden seen from above, with its side (20 m) marked, and a circular pond in the middle with its radius (7 m) marked.",
+    "source": "Adapted from NCERT Class 8 Mathematics, Mensuration (wording and values changed)"
+  },
+  {
+    "id": "L-04",
+    "subject": "Math",
+    "grade": 10,
+    "question": "From a point on the ground, the angles of elevation of the bottom and the top of a flagstaff on top of a 20 m high building are 45° and 60°. Find the height of the flagstaff.",
+    "options": [
+      "14.64 m",
+      "20 m",
+      "34.64 m",
+      "10 m"
+    ],
+    "answer": "14.64 m",
+    "image_notes": "Illustrated building with a flagstaff on its roof. The building's height (20 m), and dashed lines of sight from a point on the ground to the bottom and top of the flagstaff, with angles of elevation 45° and 60°. The flagstaff's height not labelled.",
+    "source": "Adapted from NCERT Class 10 Mathematics, Some Applications of Trigonometry (wording and values changed)"
   }
 ]

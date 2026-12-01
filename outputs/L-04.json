@@ -1,0 +1,352 @@
+{
+  "id": "L-04",
+  "route": "layered",
+  "route_reason": "The question describes a realistic building scene that needs exact angles of elevation and a measured 20 m height drawn on top of it, which is the layered route's purpose.",
+  "must_show": "A side view of a flat-roofed building, 20 m tall, with a flagstaff standing on its roof. A dashed line of sight runs from a ground point O to the roof corner and another to the top of the flagstaff, marked with angles of elevation 45° and 60°. The 20 m building height is labelled. The flagstaff's height is not labelled and is shown as the unknown.",
+  "must_not_show": [
+    "the flagstaff height value (14.64 m)",
+    "the observer's distance from the building",
+    "any of the answer options"
+  ],
+  "spec": {
+    "view": "side",
+    "scene": "A flat-roofed brick building standing on flat green grass under a clear blue sky, with a small flagstaff on the roof.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "points": [
+      "O",
+      "B",
+      "R",
+      "T"
+    ],
+    "ground": [
+      "O",
+      "B"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "B",
+          "R"
+        ],
+        "value": 20,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "O",
+          "B",
+          "R"
+        ],
+        "show": false
+      },
+      {
+        "type": "vertical",
+        "points": [
+          "B",
+          "R"
+        ]
+      },
+      {
+        "type": "order",
+        "points": [
+          "B",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "type": "angle",
+        "points": [
+          "B",
+          "O",
+          "R"
+        ],
+        "value": 45,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "B",
+          "O",
+          "T"
+        ],
+        "value": 60,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "B",
+          "R"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "R",
+          "T"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "O",
+          "R"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "O",
+          "T"
+        ],
+        "style": "sight"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "R",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "building",
+        "kind": "upright",
+        "points": [
+          "R",
+          "B"
+        ],
+        "width": "wide",
+        "extends_above": false
+      }
+    ],
+    "line_objects": [
+      "flagstaff"
+    ]
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": false,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 14.64, matching the answer '14.64 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A brick tower with a pitched roof and a small red flag stands on grass. Two dashed red sight lines run from a point on the ground to the top of a brown pole at the tower's left edge, with 45° and 60° angle arcs marked at the observer.",
+            "fix": "redraw",
+            "cost": 0.0005582
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: [\"The brown measurement pole sits on the tower's left corner rather than on the roof, and a second thinner flagpole with the flag stands separately on the roof.\"]",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0005582,
+        "redraw": true
+      },
+      "cost_usd": 0.004762896
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 14.64, matching the answer '14.64 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A brick house with a brown roof and a chimney stands on a grassy field under a blue sky. A tall flagpole with a red flag rises beside the chimney, and two dashed sight lines run from a ground point on the left up to the pole.",
+            "fix": "redraw",
+            "cost": 0.0005927
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown line does not end at the top of the building: The thick brown line's lower end sits at about y=165, inside the brick wall below the roofline, so it doesn't stop at the building's top edge.",
+            "fix": "redraw",
+            "cost": 0.0003121
+          }
+        ],
+        "cost": 0.0009048000000000001,
+        "redraw": true
+      },
+      "cost_usd": 0.0034611960000000006
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 14.64, matching the answer '14.64 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.008224
+}

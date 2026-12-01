@@ -87,16 +87,16 @@ def with_drawn_scene(plan): #a copy of a layered plan that uses a plain drawn sc
     return dict(plan, spec=dict(spec, background="drawn"))
 
 
-def use_background(plan, background): #switches a new layered plan from the FLUX scene to the given layout method, leaving drawn scenes as they are
+def use_background(plan, background): #switches a new layered plan from the FLUX scene to the editing model, leaving drawn scenes as they are
     spec = plan.get("spec")
     if plan.get("route") == "layered" and isinstance(spec, dict) and spec.get("background") == "generated":
         spec["background"] = background
 
 
-LAYOUT_METHODS = ("controlnet", "edit")
+LAYOUT_METHODS = ("edit",)
 
 
-def layout_path(question, first, out_dir, method): #runs a layered question again, with its scene made from a code-drawn layout by the given method ("controlnet" or "edit")
+def layout_path(question, first, out_dir, method): #runs a layered question again, with its scene made by the editing model restyling a code-drawn sketch
     if first.get("route") != "layered" or not isinstance(first.get("spec"), dict):
         return None
     plan = {
@@ -209,7 +209,7 @@ def main(): #runs every part of the pipeline, from reading the questions to writ
         for method in LAYOUT_METHODS:
             extra = layout_path(question, first, out_dir, method)
             if extra is not None:
-                print(f"  Also drawing {question['id']} with the {method} path...")
+                print(f"  Also drawing {question['id']} with the editing model...")
                 results.append(extra)
 
     write_summary(results, out_dir)

@@ -1,0 +1,325 @@
+{
+  "id": "L-03-edit",
+  "route": "layered",
+  "route_reason": "The garden and pond are a realistic top-view scene, but the student must read exact side and radius measurements, so the scene is drawn with an exact figure on top.",
+  "must_show": "A top view of a square garden ABCD with side 20 m marked along AB, and a circular blue pond with centre O and radius OR marked as 7 m, sitting in the middle of the garden.",
+  "must_not_show": [
+    "the area of the garden or the pond",
+    "the answer 246 m²",
+    "the option values",
+    "the difference between the square and circle areas"
+  ],
+  "spec": {
+    "view": "top",
+    "scene": "A square garden with green lawn and paved edges, seen from above, with a round blue pond in its middle.",
+    "style": "flat, colourful children's book illustration",
+    "background": "edit",
+    "units": "m",
+    "points": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "O",
+      "R"
+    ],
+    "ground": [],
+    "circles": [
+      {
+        "centre": "O",
+        "through": "R",
+        "show": true
+      }
+    ],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "A",
+          "B"
+        ],
+        "value": 20,
+        "show": true
+      },
+      {
+        "type": "length",
+        "points": [
+          "B",
+          "C"
+        ],
+        "value": 20,
+        "show": false
+      },
+      {
+        "type": "horizontal",
+        "points": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ],
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "B",
+          "C",
+          "D"
+        ],
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "C",
+          "D",
+          "A"
+        ],
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "D",
+          "A",
+          "B"
+        ],
+        "show": true
+      },
+      {
+        "type": "midpoint",
+        "points": [
+          "O",
+          "A",
+          "C"
+        ],
+        "show": false
+      },
+      {
+        "type": "horizontal",
+        "points": [
+          "O",
+          "R"
+        ],
+        "show": false
+      },
+      {
+        "type": "length",
+        "points": [
+          "O",
+          "R"
+        ],
+        "value": 7,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "A",
+          "B"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "B",
+          "C"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "C",
+          "D"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "D",
+          "A"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "O",
+          "R"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "difference",
+      "parts": [
+        {
+          "type": "area",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "type": "circle_area",
+          "centre": "O"
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "object": "square garden",
+        "kind": "region",
+        "points": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "object": "circular pond",
+        "kind": "round",
+        "points": [
+          "O"
+        ]
+      }
+    ],
+    "line_objects": [],
+    "show_point_names": false
+  },
+  "attempts": 1,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 246.06, matching the answer '246 m²'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 1.05, shift (-1.0, -2.5), furthest object 2.2 units off, illustrated (detail 0.20); candidate 2: zoom 0.94, shift (+0.5, -2.5), furthest object 1.5 units off, illustrated (detail 0.22)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.94 times and shifted by (+0.5, -2.5) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (75%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.22)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: square garden 1.5, circular pond 0.0)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A top-down view shows a square sandy-colored garden bed surrounded by green grass, with trees in the corners. A large blue circular pond sits in the center of the square.",
+            "fix": "redraw",
+            "cost": 0.0001261
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows square garden; circular pond",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the things the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0001261,
+        "redraw": false
+      },
+      "cost_usd": 0.0394477
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.039448
+}

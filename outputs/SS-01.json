@@ -1,19 +1,18 @@
 {
   "id": "SS-01",
   "route": "illustration",
-  "route_reason": "The student must read the scene to pick the occupation, and no exact values or text need to be read from the image, so an illustration fits.",
-  "must_show": "A person shaping clay on a potter's wheel outside a village house, with no text anywhere in the image",
+  "route_reason": "The student must recognise the occupation from the scene, and nothing read from the image needs to be exact.",
+  "must_show": "A person shaping clay on a potter's wheel outside a village house, with no text in the image.",
   "must_not_show": [
-    "any written words or labels, including the occupation name",
-    "tools or objects that clearly belong to a weaver, blacksmith or carpenter"
+    "any words, letters, labels or signs",
+    "tools or objects from the other occupations, such as a loom, forge anvil or carpentry bench"
   ],
   "spec": {
-    "prompt": "A village scene with a person at work outside a simple village house. The person is seated at a potter's wheel shaping a lump of wet clay with both hands. The wheel is low and round, with a small bowl of water nearby. Behind them are a whitewashed village house with a thatched roof, a few clay pots set out to dry, and a tree. Warm daylight, calm composition, the person clearly centred and easy to see. No text, letters, numbers, labels or signs anywhere in the picture.",
+    "prompt": "A village scene outside a simple house with a tiled roof. In the foreground, a person sits at a potter's wheel shaping a lump of wet clay into a pot with their hands. The wheel is a round spinning disc on a stand, and a bowl of water and a few finished clay pots sit nearby. Warm sunlight, green grass and a few trees in the background. Clear, uncluttered composition with the person and wheel as the clear focus. No text, letters, numbers or signs anywhere in the picture.",
     "style": "flat, colourful children's book illustration",
     "must_contain": [
       "a person shaping clay on a potter's wheel",
-      "a village house",
-      "clay pots drying nearby"
+      "a village house"
     ],
     "answer_from_image": true
   },
@@ -39,8 +38,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A young child sits on a stone block in a village courtyard, shaping a clay pot on a potter's wheel. Behind them is a white house with a thatched roof and a wooden door, and several terracotta pots are scattered around the ground. A large tree stands to the right.",
-            "cost": 0.000271
+            "detail": "A young person sits beside a potter's wheel in a sunny village yard, with a clay vessel spinning on the wheel head and a hand holding a lump of clay. Clay pots are scattered around, and whitewashed mud houses with tiled roofs stand behind.",
+            "cost": 0.0002493
           },
           {
             "name": "safety",
@@ -79,13 +78,13 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.000271,
+        "cost": 0.0002493,
         "redraw": false
       },
-      "cost_usd": 0.0031869960000000005
+      "cost_usd": 0.0033706960000000003
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.003187
+  "cost_usd": 0.003371
 }

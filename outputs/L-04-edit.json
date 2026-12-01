@@ -1,0 +1,423 @@
+{
+  "id": "L-04-edit",
+  "route": "layered",
+  "route_reason": "The question describes a realistic building scene that needs exact angles of elevation and a measured 20 m height drawn on top of it, which is the layered route's purpose.",
+  "must_show": "A side view of a flat-roofed building, 20 m tall, with a flagstaff standing on its roof. A dashed line of sight runs from a ground point O to the roof corner and another to the top of the flagstaff, marked with angles of elevation 45° and 60°. The 20 m building height is labelled. The flagstaff's height is not labelled and is shown as the unknown.",
+  "must_not_show": [
+    "the flagstaff height value (14.64 m)",
+    "the observer's distance from the building",
+    "any of the answer options"
+  ],
+  "spec": {
+    "view": "side",
+    "scene": "A flat-roofed brick building standing on flat green grass under a clear blue sky, with a small flagstaff on the roof.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "points": [
+      "O",
+      "B",
+      "R",
+      "T"
+    ],
+    "ground": [
+      "O",
+      "B"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "B",
+          "R"
+        ],
+        "value": 20,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "O",
+          "B",
+          "R"
+        ],
+        "show": false
+      },
+      {
+        "type": "vertical",
+        "points": [
+          "B",
+          "R"
+        ]
+      },
+      {
+        "type": "order",
+        "points": [
+          "B",
+          "R",
+          "T"
+        ]
+      },
+      {
+        "type": "angle",
+        "points": [
+          "B",
+          "O",
+          "R"
+        ],
+        "value": 45,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "B",
+          "O",
+          "T"
+        ],
+        "value": 60,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "B",
+          "R"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "R",
+          "T"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "O",
+          "R"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "O",
+          "T"
+        ],
+        "style": "sight"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "R",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "building",
+        "kind": "upright",
+        "points": [
+          "R",
+          "B"
+        ],
+        "width": "wide",
+        "extends_above": false
+      }
+    ],
+    "line_objects": [
+      "flagstaff"
+    ]
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 14.64, matching the answer '14.64 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 1.13, shift (+0.5, +3.0), furthest object 4.1 units off, illustrated (detail 0.35); candidate 2: zoom 0.93, shift (-6.0, -2.0), furthest object 0.0 units off, illustrated (detail 0.26)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.93 times and shifted by (-6.0, -2.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (84%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.26)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: building 0.0, ground line 0.0)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "The image shows a cartoon grassy field with two brick buildings, each topped by a red flag on a pole, plus a small wooden shelter with a red roof and a plain brown rectangular panel on the right. Blue sky, clouds, and green bushes fill the background.",
+            "fix": "redraw",
+            "cost": 0.0002285
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows building",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "fail",
+            "detail": "the scene has things it must not: ['flagstaff']",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0002285,
+        "redraw": true
+      },
+      "cost_usd": 0.039550100000000005
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 14.64, matching the answer '14.64 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.98, shift (-3.5, +5.5), furthest object 1.9 units off, illustrated (detail 0.29); candidate 2: zoom 1.01, shift (-2.5, +1.0), furthest object 0.0 units off, illustrated (detail 0.29)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 1.01 times and shifted by (-2.5, +1.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (80%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.29)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: building 0.0, ground line 0.0)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A pixel-art brick schoolhouse with a tiled roof, arched windows, and a double wooden door on a green grassy field under a blue sky. Two plain brown rectangular blocks sit on the grass to the left and right of the building.",
+            "fix": "redraw",
+            "cost": 0.000141
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows building",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "fail",
+            "detail": "the scene has things it must not: ['flagstaff']",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.000141,
+        "redraw": true
+      },
+      "cost_usd": 0.03946260000000001
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 14.64, matching the answer '14.64 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.079013
+}

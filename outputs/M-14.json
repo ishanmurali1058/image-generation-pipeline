@@ -1,28 +1,119 @@
 {
   "id": "M-14",
   "route": "layered",
-  "route_reason": "The question involves an illustrated tree with exact measurements (8 m and 30°), so the layered route draws the scene and overlays the exact right triangle.",
-  "must_show": "A tree whose upper part has snapped and bent down so the broken top touches the ground 8 m from the base of the trunk, making a 30 degree angle with the ground. The 8 m base distance and the 30 degree angle are marked. The standing trunk is drawn upright and the broken part is drawn as the slanted line.",
+  "route_reason": "The question asks for a height worked out from a right triangle formed by a real tree and the ground, so an illustrated scene needs an exact figure with a measured length and angle drawn on top.",
+  "must_show": "A tree whose upper part has snapped at point B and bent down so its top touches the ground at G. The stump FB stands vertically on the ground at F, the broken part BG lies on the ground at 30° to it, and FG = 8 m is marked along the ground. The 8 m length, the 30° angle and the right angle at the foot are labelled.",
   "must_not_show": [
     "the height of the tree before it broke",
-    "the length of the broken part",
-    "the answer 8√3 m",
-    "any numbers other than 8 m and 30°"
+    "the value 8√3",
+    "the lengths FB and BG",
+    "any answer option"
   ],
   "spec": {
-    "overlay": "right_triangle",
-    "scene": "A tall tree in an open grassy field under a clear blue sky, with the trunk standing upright, its upper part snapped and hanging down toward the ground, and no other objects nearby.",
+    "view": "side",
+    "scene": "An open grassy field under a clear blue sky, with a few small distant trees on the horizon and a patch of flowers in the foreground.",
     "style": "flat, colourful children's book illustration",
-    "background": "generated",
+    "background": "drawn",
     "units": "m",
-    "unknown": "height",
-    "vertical_object": "tree trunk",
-    "target": "broken top touching the ground",
-    "dashed": false,
-    "base": 8,
-    "height": null,
-    "slant": null,
-    "angle": 30
+    "points": [
+      "F",
+      "B",
+      "G"
+    ],
+    "ground": [
+      "F",
+      "G"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "F",
+          "G"
+        ],
+        "value": 8,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "B",
+          "G",
+          "F"
+        ],
+        "value": 30,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "B",
+          "F",
+          "G"
+        ],
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "F",
+          "B"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "B",
+          "G"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "F",
+          "G"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "sum",
+      "parts": [
+        {
+          "type": "length",
+          "points": [
+            "F",
+            "B"
+          ]
+        },
+        {
+          "type": "length",
+          "points": [
+            "B",
+            "G"
+          ]
+        }
+      ]
+    },
+    "anchors": [
+      {
+        "object": "tree trunk",
+        "kind": "upright",
+        "points": [
+          "B",
+          "F"
+        ],
+        "width": "narrow",
+        "extends_above": false
+      }
+    ],
+    "line_objects": [
+      "tree trunk",
+      "broken top of tree"
+    ],
+    "show_point_names": true
   },
   "attempts": 3,
   "attempt_log": [
@@ -36,99 +127,208 @@
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
-            "result": "fail",
-            "detail": "the height worked out from the figure is 4.62, but the answer is '8√3 m'"
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 13.86, matching the answer '8√3 m'"
           },
           {
             "name": "values_match_notes",
             "result": "pass",
             "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A cartoon landscape shows a cut tree trunk standing on grass, with a right triangle GBF drawn over it. The baseline GF runs along the ground and the hypotenuse GB cuts diagonally across the trunk.",
+            "fix": "redraw",
+            "cost": 0.00045860000000000003
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "fail",
+            "detail": "the figure does not line up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
           }
         ],
-        "cost": 0.0,
-        "redraw": false
+        "cost": 0.00045860000000000003,
+        "redraw": true
       },
-      "cost_usd": 0.0010969
+      "cost_usd": 0.004341196
     },
     {
       "attempt": 2,
-      "plan_reused": false,
-      "repair_feedback": "Your previous plan for this question failed these checks:\n- answer_consistency: the height worked out from the figure is 4.62, but the answer is '8√3 m'\n\nYour previous plan was:\n{\n  \"route\": \"layered\",\n  \"spec\": {\n    \"overlay\": \"right_triangle\",\n    \"scene\": \"A tall tree in an open grassy field under a cloudy, windy sky, with the trunk standing upright and no other objects nearby.\",\n    \"style\": \"flat, colourful children's book illustration\",\n    \"background\": \"generated\",\n    \"units\": \"m\",\n    \"unknown\": \"height\",\n    \"vertical_object\": \"tree trunk\",\n    \"target\": null,\n    \"dashed\": false,\n    \"base\": 8,\n    \"height\": null,\n    \"slant\": null,\n    \"angle\": 30\n  }\n}\n\nWrite a corrected plan that fixes these problems. Never change values given in the image notes just to make a check pass. Reply with the full JSON plan only.",
+      "plan_reused": true,
+      "repair_feedback": null,
       "verification": {
         "passed": false,
         "checks": [
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
-            "result": "fail",
-            "detail": "the height worked out from the figure is 4.62, but the answer is '8√3 m'"
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 13.86, matching the answer '8√3 m'"
           },
           {
             "name": "values_match_notes",
             "result": "pass",
             "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A cartoon tree trunk stands on a grassy hill under a blue sky, with a brown right triangle drawn beside it. The triangle's horizontal red base lies along the ground and its vertical brown side runs up the trunk.",
+            "fix": "redraw",
+            "cost": 0.00033610000000000004
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown line does not end at the top of the tree trunk: The end of the brown line stops around x≈155, while the trunk's left edge at that height is around x≈170, so there is a visible gap.",
+            "fix": "redraw",
+            "cost": 0.0001735
           }
         ],
-        "cost": 0.0,
-        "redraw": false
+        "cost": 0.0005096,
+        "redraw": true
       },
-      "cost_usd": 0.0012839000000000001
+      "cost_usd": 0.002959896
     },
     {
       "attempt": 3,
-      "plan_reused": false,
-      "repair_feedback": "Your previous plan for this question failed these checks:\n- answer_consistency: the height worked out from the figure is 4.62, but the answer is '8√3 m'\n\nYour previous plan was:\n{\n  \"route\": \"layered\",\n  \"spec\": {\n    \"overlay\": \"right_triangle\",\n    \"scene\": \"A tall tree in an open grassy field under a clear blue sky, with the trunk standing upright, its upper part snapped and hanging down, and no other objects nearby.\",\n    \"style\": \"flat, colourful children's book illustration\",\n    \"background\": \"generated\",\n    \"units\": \"m\",\n    \"unknown\": \"height\",\n    \"vertical_object\": \"tree trunk\",\n    \"target\": \"broken top touching the ground\",\n    \"dashed\": false,\n    \"base\": 8,\n    \"height\": null,\n    \"slant\": null,\n    \"angle\": 30\n  },\n  \"answer_check\": {\n    \"operation\": \"none\"\n  }\n}\n\nWrite a corrected plan that fixes these problems. Never change values given in the image notes just to make a check pass. Reply with the full JSON plan only.",
+      "plan_reused": true,
+      "repair_feedback": null,
       "verification": {
-        "passed": false,
+        "passed": true,
         "checks": [
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
-            "result": "fail",
-            "detail": "the height worked out from the figure is 4.62, but the answer is '8√3 m'"
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 13.86, matching the answer '8√3 m'"
           },
           {
             "name": "values_match_notes",
             "result": "pass",
             "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           }
         ],
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0012739000000000001
+      "cost_usd": 0.0
     }
   ],
-  "status": "flagged",
-  "flag_reason": [
-    "the height worked out from the figure is 4.62, but the answer is '8√3 m'"
-  ],
-  "cost_usd": 0.003655
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.007301
 }

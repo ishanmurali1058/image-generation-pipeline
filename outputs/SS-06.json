@@ -1,13 +1,12 @@
 {
   "id": "SS-06",
   "route": "map",
-  "route_reason": "The question asks the student to identify a shaded Indian state on a map, which only the map route can draw with accurate state boundaries.",
-  "must_show": "Outline map of India with Tamil Nadu labelled by name and Kerala shaded in a distinct colour, with no name written on Kerala.",
+  "route_reason": "The question asks the student to identify a shaded state on a map of India, which needs an accurate state outline with a shaded region.",
+  "must_show": "An outline map of India with Tamil Nadu labelled by name, and Kerala shaded and not labelled.",
   "must_not_show": [
-    "the name Kerala written on the map",
-    "names of Karnataka, Andhra Pradesh or Goa",
-    "any shading on Karnataka, Andhra Pradesh or Goa",
-    "the answer or any hint about which shaded state borders Tamil Nadu to the west"
+    "The name of the shaded state (Kerala) written on the map",
+    "Labels on Karnataka, Andhra Pradesh or Goa",
+    "Any answer text"
   ],
   "spec": {
     "shaded": [
@@ -62,10 +61,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0005623
+      "cost_usd": 0.0007302000000000001
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000562
+  "cost_usd": 0.00073
 }

@@ -1,52 +1,133 @@
 {
   "id": "M-03-edit",
   "route": "layered",
-  "route_reason": "The question asks for a height from a ladder, wall and ground, so it needs a realistic scene with exact measured values (10 m and 60°) drawn on top.",
-  "must_show": "A brick wall standing upright on flat ground, with a ladder leaning against the wall. The ladder's length is marked as 10 m and the 60° angle between the ladder and the ground is marked at the base. The height where the ladder touches the wall is not labelled.",
+  "route_reason": "The question describes an illustrated real scene (a wall and ladder) with an exact right-triangle figure that needs its measured length and angle drawn precisely.",
+  "must_show": "A brick wall standing vertically on flat green grass under a clear blue sky, with a 10 m ladder leaning from the ground against the wall, its length of 10 m labelled and the 60° angle between the ladder and the ground marked. The height up the wall is not labelled.",
   "must_not_show": [
     "the height of the ladder on the wall",
-    "the answer 5√3 m",
-    "the answer options",
-    "any value for the height on the wall"
+    "the value 5√3 m or any other answer value",
+    "the height label on the wall"
   ],
   "spec": {
-    "overlay": "right_triangle",
-    "scene": "A plain brick wall standing upright on flat grass ground, with a clear blue sky behind it. No ladder in the scene.",
+    "view": "side",
+    "scene": "A brick wall standing upright on flat green grass under a clear blue sky.",
     "style": "flat, colourful children's book illustration",
     "background": "edit",
     "units": "m",
-    "unknown": "height",
-    "vertical_object": "brick wall",
-    "target": null,
-    "dashed": false,
-    "base": null,
-    "height": null,
-    "slant": 10,
-    "angle": 60
+    "points": [
+      "F",
+      "G",
+      "T"
+    ],
+    "ground": [
+      "F",
+      "G"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "G",
+          "T"
+        ],
+        "value": 10,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "T",
+          "G",
+          "F"
+        ],
+        "value": 60,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "T",
+          "F",
+          "G"
+        ],
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "G",
+          "T"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "F",
+          "T"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "G",
+          "F"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "brick wall",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "wide",
+        "extends_above": true
+      }
+    ],
+    "line_objects": [
+      "ladder"
+    ]
   },
-  "attempts": 1,
+  "attempts": 2,
   "attempt_log": [
     {
       "attempt": 1,
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
-        "passed": true,
+        "passed": false,
         "checks": [
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
+            "detail": "the unknown worked out from the figure is 8.66, matching the answer '5√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -56,7 +137,7 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -73,42 +154,172 @@
           {
             "name": "layout_clean",
             "result": "pass",
-            "detail": "the layout had no text or lines, and fitted the picture"
+            "detail": "the sketch had no text or lines"
           },
           {
             "name": "best_candidate",
             "result": "pass",
-            "detail": "candidate 1: keeps the layout (+0.23), illustrated (detail +0.17); candidate 2: keeps the layout (+0.01), illustrated (detail +0.12)"
+            "detail": "candidate 1: zoom 0.86, shift (+6.5, -4.5), furthest object 3.0 units off, illustrated (detail 0.24); candidate 2: zoom 0.89, shift (+11.5, -4.0), furthest object 0.5 units off, illustrated (detail 0.27)"
           },
           {
-            "name": "structure_kept",
+            "name": "scene_aligned",
             "result": "pass",
-            "detail": "the scene kept the layout's regions in place (98% matched)",
+            "detail": "the editing model zoomed 0.89 times and shifted by (+11.5, -4.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (96%)",
             "fix": "redraw"
           },
           {
             "name": "scene_illustrated",
             "result": "pass",
-            "detail": "the scene added detail over the sketch (+0.17)",
+            "detail": "the scene added detail over the sketch (0.27)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: brick wall 0.0, ground line 0.5)",
             "fix": "redraw"
           },
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A tall orange brick wall stands on the right side of the image, rising from green grass under a light blue sky. The left side of the picture is empty blue sky with no measurement marks.",
+            "detail": "A cartoon landscape shows four vertical wall columns of increasing height, from left to right, with grey stone, cream stone, cream stone, and red brick textures, each capped with orange-tiled tops. The tallest red brick column on the right has a small twig-like sprig on top, set against a blue sky with clouds, green hills, and grass.",
             "fix": "redraw",
-            "cost": 0.0001276
+            "cost": 0.0002056
           },
           {
             "name": "object_correct",
             "result": "pass",
-            "detail": "the scene shows a brick wall",
+            "detail": "the scene shows brick wall",
             "fix": "redraw"
           },
           {
             "name": "no_extra_objects",
             "result": "pass",
-            "detail": "the scene has none of the objects the code draws itself",
+            "detail": "the scene has none of the things the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: ['The stone columns have irregular, distorted outlines and the roof tiles do not align neatly with the wall tops', 'The cream-colored columns appear to merge or overlap in places, making their boundaries unclear', 'A small stray twig or sprig sticks out from the top of the tallest brick column, an unexplained element']",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0002056,
+        "redraw": true
+      },
+      "cost_usd": 0.039527200000000005
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.87, shift (-1.5, -3.0), furthest object 5.0 units off, illustrated (detail 0.25); candidate 2: zoom 0.86, shift (-0.5, -4.0), furthest object 0.0 units off, illustrated (detail 0.17)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.86 times and shifted by (-0.5, -4.0) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (89%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.17)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: brick wall 0.0, ground line 0.0)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A cartoon-style brick pillar with a wooden cap stands on green grass against a light blue sky. The pillar is a tall rectangular column of red-orange bricks with cream mortar lines, positioned on the right side of the image.",
+            "fix": "redraw",
+            "cost": 0.0001366
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows brick wall",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the things the code draws itself",
             "fix": "redraw"
           },
           {
@@ -122,15 +333,22 @@
             "result": "pass",
             "detail": "the judge sees no drawing errors",
             "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "pass",
+            "detail": "the thick brown line ends at the brick wall: The diagonal brown brace's upper end reaches the left edge of the brick wall at about the height of the second brick row, where it appears to meet the wall.",
+            "fix": "redraw",
+            "cost": 0.0001131
           }
         ],
-        "cost": 0.0001276,
+        "cost": 0.0002497,
         "redraw": false
       },
-      "cost_usd": 0.039449200000000004
+      "cost_usd": 0.039571300000000004
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.039449
+  "cost_usd": 0.079099
 }

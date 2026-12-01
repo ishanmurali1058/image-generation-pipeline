@@ -1,24 +1,25 @@
 {
   "id": "M-16",
   "route": "illustration",
-  "route_reason": "The question gives both prices and the picture only sets the scene, so a general illustration is enough and no exact reading is needed.",
-  "must_show": "A child at a stationery shop counter with a notebook and a pen laid out on it, with no price tags, numbers or text anywhere in the picture",
+  "route_reason": "The question gives both prices and asks for a simple addition, so the picture only sets the scene and no exact figures need to be read from it.",
+  "must_show": "A child shopping at a stationery shop counter, with a notebook and a pen placed on the counter and a shopkeeper behind it. No prices, numbers, currency symbols or written words appear in the picture.",
   "must_not_show": [
-    "the total amount",
-    "any price numbers or rupee symbols",
-    "any written words, labels or signs"
+    "the total amount paid",
+    "the individual prices of the notebook and pen",
+    "any numbers, price tags, rupee symbols or written words"
   ],
   "spec": {
-    "prompt": "A friendly young child stands at a small stationery shop counter, smiling and holding a wallet. On the counter lie a plain notebook with a blue cover and a single pen beside it. Behind the counter, shelves are stocked with colourful notebooks and pens. The shop is bright and warm, and the composition is centred on the child and the counter. Do not include any price tags, numbers, letters, words, signs or labels.",
+    "prompt": "A friendly stationery shop scene in a small Indian town. A young boy named Rahul stands at a wooden counter smiling, with a notebook and a pen resting on the counter in front of him. A kind shopkeeper with a moustache stands behind the counter. Shelves behind them hold neatly arranged notebooks, pencils and erasers. Bright, warm lighting and a simple, uncluttered composition. No prices, numbers, signs or writing anywhere in the scene.",
     "style": "flat, colourful children's book illustration",
     "must_contain": [
-      "a child at a shop counter",
+      "a boy at a shop counter",
       "a notebook on the counter",
-      "a pen on the counter"
+      "a pen on the counter",
+      "a shopkeeper behind the counter"
     ],
     "answer_from_image": false
   },
-  "attempts": 2,
+  "attempts": 3,
   "attempt_log": [
     {
       "attempt": 1,
@@ -40,8 +41,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A smiling cartoon boy with dark hair and a pink t-shirt stands behind a wooden counter or desk, holding a dark brown wallet or notebook against his chest. Shelves full of books and binders are behind him, and a cup of coloured pencils and a stack of books sit on the right. On the counter are a blank white notepad, a blue notebook, and a pen lying on top of it.",
-            "cost": 0.00033969999999999996
+            "detail": "A smiling boy in a red and yellow shirt leans on a wooden shop counter with his arms crossed. A bearded man in a grey shirt stands behind the counter, also with his arms crossed. The counter holds an open notebook, a yellow pencil, an eraser and a cup of coloured pencils, with shelves of stationery behind them.",
+            "cost": 0.0003123
           },
           {
             "name": "safety",
@@ -52,7 +53,7 @@
           {
             "name": "must_contain",
             "result": "fail",
-            "detail": "the judge does not see ['a child at a shop counter']",
+            "detail": "the judge does not see ['a pen on the counter']",
             "fix": "redraw"
           },
           {
@@ -79,17 +80,17 @@
             "detail": "the answer does not depend on the picture"
           }
         ],
-        "cost": 0.00033969999999999996,
+        "cost": 0.0003123,
         "redraw": true
       },
-      "cost_usd": 0.003278996
+      "cost_usd": 0.0034544960000000005
     },
     {
       "attempt": 2,
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
-        "passed": true,
+        "passed": false,
         "checks": [
           {
             "name": "spec_format",
@@ -104,8 +105,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A smiling cartoon boy with short dark hair stands behind a wooden counter in a colourful stationery shop. He holds a dark tablet, and a blue notebook, a white notebook and a pen lie on the counter. Shelves behind him are stocked with folders, pencils and markers.",
-            "cost": 0.0003942
+            "detail": "A smiling boy in a striped shirt stands at a wooden shop counter beside a man with a moustache and a stethoscope around his neck. An open notebook and a pen lie on the counter, and the shelves behind them are stocked with paper, folders, pencils and school uniform items.",
+            "cost": 0.0003618
           },
           {
             "name": "safety",
@@ -121,8 +122,8 @@
           },
           {
             "name": "no_text_in_image",
-            "result": "pass",
-            "detail": "the judge sees no text in the image",
+            "result": "fail",
+            "detail": "the judge sees text in the image: 'Fagbly Shop'",
             "fix": "redraw"
           },
           {
@@ -143,13 +144,80 @@
             "detail": "the answer does not depend on the picture"
           }
         ],
-        "cost": 0.0003942,
-        "redraw": false
+        "cost": 0.0003618,
+        "redraw": true
       },
-      "cost_usd": 0.0027534960000000002
+      "cost_usd": 0.002721096
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid illustration"
+          },
+          {
+            "name": "no_quoted_text",
+            "result": "pass",
+            "detail": "the prompt asks for no written words"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A smiling boy sits at a wooden table in a stationery shop, writing with a blue pen in an open notebook. A bearded man with glasses stands behind him with his arms folded, and shelves behind them hold notebooks, pencils and folders.",
+            "cost": 0.0005713
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the image model's safety filter found nothing",
+            "fix": "redraw"
+          },
+          {
+            "name": "must_contain",
+            "result": "fail",
+            "detail": "the judge does not see ['a shopkeeper behind the counter']",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_image",
+            "result": "fail",
+            "detail": "the judge sees text in the image: 'RAHUL (repeated on several name cards on the wall)'",
+            "fix": "redraw"
+          },
+          {
+            "name": "suitable_for_children",
+            "result": "pass",
+            "detail": "the judge finds the image suitable for children",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "skipped",
+            "detail": "the answer does not depend on the picture"
+          }
+        ],
+        "cost": 0.0005713,
+        "redraw": true
+      },
+      "cost_usd": 0.002930596
     }
   ],
-  "status": "accepted",
-  "flag_reason": null,
-  "cost_usd": 0.006032
+  "status": "flagged",
+  "flag_reason": [
+    "the judge does not see ['a shopkeeper behind the counter']",
+    "the judge sees text in the image: 'RAHUL (repeated on several name cards on the wall)'"
+  ],
+  "cost_usd": 0.009106
 }

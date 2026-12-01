@@ -1,0 +1,387 @@
+{
+  "id": "L-01-edit",
+  "route": "layered",
+  "route_reason": "The question describes an illustrated outdoor scene with an exact trigonometry figure (angles of elevation and a measured 20 m distance) drawn on top of it.",
+  "must_show": "A flat grassy plain under a clear blue sky with a tower standing on the ground. Two observation points on the same side of the tower, 20 m apart, with dashed sight lines to the top of the tower and the angles of elevation 30° (farther point) and 60° (nearer point) marked. Right-angle mark where the tower meets the ground.",
+  "must_not_show": [
+    "the height of the tower",
+    "the answer 10√3 m",
+    "any label on the tower's height line"
+  ],
+  "spec": {
+    "view": "side",
+    "scene": "A wide flat grassy plain under a clear blue sky, with a few distant green trees on the horizon and no buildings or people.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "points": [
+      "T",
+      "F",
+      "N",
+      "G"
+    ],
+    "ground": [
+      "F",
+      "N",
+      "G"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "order",
+        "points": [
+          "F",
+          "N",
+          "G"
+        ],
+        "show": false
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "T",
+          "F",
+          "N"
+        ],
+        "show": true
+      },
+      {
+        "type": "length",
+        "points": [
+          "N",
+          "G"
+        ],
+        "value": 20,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "F",
+          "N",
+          "T"
+        ],
+        "value": 60,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "F",
+          "G",
+          "T"
+        ],
+        "value": 30,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "T",
+          "F"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "T",
+          "N"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "T",
+          "G"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "N",
+          "G"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "tower",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "medium",
+        "extends_above": false
+      }
+    ],
+    "line_objects": [
+      "tower"
+    ]
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 17.32, matching the answer '10√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.92, shift (+2.5, +1.5), furthest object 5.1 units off, illustrated (detail 0.24); candidate 2: zoom 0.83, shift (+2.5, -5.5), furthest object 3.0 units off, illustrated (detail 0.21)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.83 times and shifted by (+2.5, -5.5) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (84%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.21)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "fail",
+            "detail": "these objects are not where the figure needs them: tower (3.0 units); at most 2 allowed",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.039321600000000005
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 17.32, matching the answer '10√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the sketch had no text or lines"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: zoom 0.82, shift (+4.0, -4.5), furthest object 0.0 units off, illustrated (detail 0.18); candidate 2: zoom 0.79, shift (+3.0, +11.5), furthest object 2.5 units off, illustrated (detail 0.20)"
+          },
+          {
+            "name": "scene_aligned",
+            "result": "pass",
+            "detail": "the editing model zoomed 0.82 times and shifted by (+4.0, -4.5) units, so the figure was moved the same way"
+          },
+          {
+            "name": "scene_matches_sketch",
+            "result": "pass",
+            "detail": "after that, the scene matches the sketch's layout (93%)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (0.18)",
+            "fix": "redraw"
+          },
+          {
+            "name": "anchors_in_place",
+            "result": "pass",
+            "detail": "every object is where the figure needs it (units off: tower 0.0, ground line 0.0)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A pixel-art scene shows four tall pillar-like structures of different heights standing on green grass under a blue sky with clouds. The tallest structure on the right is a red brick tower, while the three shorter ones on the left are stone-, sand-, and white-colored columns with decorative tops.",
+            "fix": "redraw",
+            "cost": 0.00017480000000000002
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows tower",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the things the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: ['The tall structure on the right is a brick chimney-like column rather than a clearly defined tower, and the other three columns are ambiguous in shape, though they are not distorted or merged.']",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.00017480000000000002,
+        "redraw": true
+      },
+      "cost_usd": 0.03949640000000001
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 17.32, matching the answer '10√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.078818
+}

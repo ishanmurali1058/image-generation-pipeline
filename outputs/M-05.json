@@ -1,16 +1,17 @@
 {
   "id": "M-05",
   "route": "chart",
-  "route_reason": "A pie chart with slice sizes the student must compare is a chart type this route draws exactly.",
-  "must_show": "A pie chart titled 'Favourite sports of 36 students' with four slices labelled Cricket, Football, Hockey and Badminton. Cricket is the largest slice (15 students), Football is next (9), and Hockey and Badminton are equal (6 each). Slices show no numbers or percentages.",
+  "route_reason": "The question asks the student to read a pie chart, and the slices must be drawn exactly in proportion, which only the chart route can do.",
+  "must_show": "A pie chart of favourite sports for 36 students, with four slices in this order: Cricket (15 of 36, the largest), Football (9), Hockey (6) and Badminton (6). Each slice is labelled by sport name in a legend. The slices are drawn at true proportion, with no numbers or percentages on them.",
   "must_not_show": [
-    "the numerical counts on the slices",
-    "percentages on the slices",
-    "the words 'most popular' or the answer as a caption"
+    "the numeric counts for each sport",
+    "percentages or angles on the slices",
+    "any marker, highlight or annotation showing which slice is largest",
+    "the answer 'Cricket' written anywhere in the image"
   ],
   "spec": {
     "chart_type": "pie",
-    "title": "Favourite sports of 36 students",
+    "title": "Favourite Sports of 36 Students",
     "x_label": "Sport",
     "y_label": "Number of students",
     "labels": [
@@ -72,10 +73,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0006505
+      "cost_usd": 0.0008704000000000001
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000651
+  "cost_usd": 0.00087
 }

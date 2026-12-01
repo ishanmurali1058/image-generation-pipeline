@@ -1,12 +1,12 @@
 {
   "id": "S-01",
   "route": "circuit",
-  "route_reason": "The question asks whether a bulb glows in an electric circuit, so the circuit route draws the exact series connection needed.",
-  "must_show": "A series circuit with one cell, a closed switch S, and two bulbs B1 and B2 connected in series on one loop of wire, with labels B1, B2 and S.",
+  "route_reason": "The question asks whether a bulb glows in a series circuit, which is an electric circuit diagram with exact component connections.",
+  "must_show": "A simple series circuit: one cell, a closed switch S, and two bulbs B1 and B2 connected in series on one loop of wire, with labels B1, B2 and S.",
   "must_not_show": [
-    "any indication that B1 is fused or broken",
-    "the answer about B2 glowing or stopping",
-    "the word fused or any text describing the result"
+    "any indication that B1 has fused or broken",
+    "the answer about whether B2 glows",
+    "any fuse symbol or cross marking the bulb as broken"
   ],
   "spec": {
     "source": {
@@ -16,6 +16,11 @@
     },
     "series": [
       {
+        "type": "switch",
+        "label": "S",
+        "state": "closed"
+      },
+      {
         "type": "bulb",
         "label": "B1",
         "ohms": null
@@ -24,11 +29,6 @@
         "type": "bulb",
         "label": "B2",
         "ohms": null
-      },
-      {
-        "type": "switch",
-        "label": "S",
-        "state": "closed"
       }
     ],
     "branches": []
@@ -81,10 +81,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.00045410000000000003
+      "cost_usd": 0.000632
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000454
+  "cost_usd": 0.000632
 }

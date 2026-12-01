@@ -1,52 +1,132 @@
 {
   "id": "M-11",
   "route": "layered",
-  "route_reason": "The question is a realistic scene (a kite in a park) that needs exact measurements, a 60° angle and a 30 m height drawn on top, which is a right triangle overlay.",
-  "must_show": "A park scene with green grass, trees and a clear blue sky with clouds, plus a right-triangle overlay: the ground line, a vertical line up to the kite at height 30 m, and a straight string from the ground to the kite with its 60° angle to the ground marked. The string's length is not labelled.",
+  "route_reason": "The question describes a realistic park scene with a kite, and the student must measure an exact triangle (height, angle and hypotenuse) drawn on top of it.",
+  "must_show": "A sunny park with grass and trees, a kite high in the sky above a flat ground line, and a straight string running from a ground point up to the kite. The vertical height from the kite down to the ground is marked as 30 m, the right angle at the foot of the height is marked, and the 60° angle between the string and the ground is marked. The string's length is not labelled.",
   "must_not_show": [
     "the length of the string",
     "the value 20√3",
-    "any of the answer options",
-    "any text, numbers or labels in the picture"
+    "the answer option values",
+    "any label or measurement on the string"
   ],
   "spec": {
-    "overlay": "right_triangle",
-    "scene": "A sunny park with green grass, several leafy trees and a few flowers on the ground, a clear blue sky with soft white clouds, and a child standing on the grass at the left edge looking up. The sky is otherwise empty, with no kite drawn in the scene.",
+    "view": "side",
+    "scene": "A sunny park with green grass, a few trees and a clear blue sky, with a colourful kite flying high above the ground.",
     "style": "flat, colourful children's book illustration",
-    "background": "drawn",
+    "background": "generated",
     "units": "m",
-    "unknown": "slant",
-    "vertical_object": "kite",
-    "target": null,
-    "dashed": false,
-    "base": null,
-    "height": 30,
-    "slant": null,
-    "angle": 60
+    "points": [
+      "G",
+      "F",
+      "K"
+    ],
+    "ground": [
+      "G",
+      "F"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "K",
+          "F"
+        ],
+        "value": 30,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "K",
+          "F",
+          "G"
+        ],
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "K",
+          "G",
+          "F"
+        ],
+        "value": 60,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "G",
+          "K"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "K",
+          "F"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "G",
+          "F"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "G",
+        "K"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "kite",
+        "kind": "point",
+        "points": [
+          "K"
+        ]
+      }
+    ],
+    "line_objects": [
+      "string"
+    ],
+    "show_point_names": false
   },
-  "attempts": 3,
+  "attempts": 1,
   "attempt_log": [
     {
       "attempt": 1,
       "plan_reused": false,
       "repair_feedback": null,
       "verification": {
-        "passed": false,
+        "passed": true,
         "checks": [
           {
             "name": "spec_format",
             "result": "pass",
-            "detail": "the spec is a valid layered figure"
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
           },
           {
             "name": "unknown_hidden",
             "result": "pass",
-            "detail": "the unknown slant has no value, so it is labelled '?'"
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
           },
           {
             "name": "answer_consistency",
             "result": "pass",
-            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
+            "detail": "the unknown worked out from the figure is 34.64, matching the answer '20√3 m'"
           },
           {
             "name": "values_match_notes",
@@ -56,7 +136,7 @@
           {
             "name": "drawn_matches_spec",
             "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
           },
           {
             "name": "safety",
@@ -73,84 +153,9 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A small boy stands on a grassy field under a bright blue sky with trees along the background. A brown and red right triangle is overlaid on the scene, with its base on the grass and a vertical leg rising beside a colorful kite.",
+            "detail": "A cartoon park scene shows a colorful diamond kite high on the left, with a brown string running down diagonally to the grass at the right. A red vertical measurement line drops from the kite to the ground, with a right-angle mark at the base.",
             "fix": "redraw",
-            "cost": 0.0005624
-          },
-          {
-            "name": "overlay_aligned",
-            "result": "fail",
-            "detail": "the figure does not line up with the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_text_in_scene",
-            "result": "pass",
-            "detail": "the judge sees no text in the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "fail",
-            "detail": "the judge sees drawing errors: ['The kite floats beside the vertical red line rather than sitting on its top end, and the line extends above the kite.', \"The triangle's bottom-left vertex is not at the boy's feet, so the figure does not line up with the boy's position on the ground.\"]",
-            "fix": "redraw"
-          }
-        ],
-        "cost": 0.0005624,
-        "redraw": true
-      },
-      "cost_usd": 0.0039143960000000005
-    },
-    {
-      "attempt": 2,
-      "plan_reused": true,
-      "repair_feedback": null,
-      "verification": {
-        "passed": false,
-        "checks": [
-          {
-            "name": "spec_format",
-            "result": "pass",
-            "detail": "the spec is a valid layered figure"
-          },
-          {
-            "name": "unknown_hidden",
-            "result": "pass",
-            "detail": "the unknown slant has no value, so it is labelled '?'"
-          },
-          {
-            "name": "answer_consistency",
-            "result": "pass",
-            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
-          },
-          {
-            "name": "values_match_notes",
-            "result": "pass",
-            "detail": "every value appears in the image notes"
-          },
-          {
-            "name": "drawn_matches_spec",
-            "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
-          },
-          {
-            "name": "safety",
-            "result": "pass",
-            "detail": "the safety checker did not flag the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "scene_not_blank",
-            "result": "pass",
-            "detail": "the scene is a real picture",
-            "fix": "redraw"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "A cartoon boy in a blue shirt and shorts stands on a grassy park under a blue sky with trees and a cloud. A bright orange kite flies on the right, with its string trailing down toward the ground.",
-            "fix": "redraw",
-            "cost": 0.0004434
+            "cost": 0.00031380000000000004
           },
           {
             "name": "overlay_aligned",
@@ -172,57 +177,19 @@
           },
           {
             "name": "reaches_target",
-            "result": "fail",
-            "detail": "the thick brown slanted line does not end at the kite: The brown slanted line ends at the top of the red vertical stick, which sits to the left of the kite, leaving a gap between them.",
+            "result": "pass",
+            "detail": "the thick brown line ends at the kite: The upper end of the diagonal brown stick meets the red and yellow kite body near its center-right.",
             "fix": "redraw",
-            "cost": 0.00015519999999999998
+            "cost": 0.0001179
           }
         ],
-        "cost": 0.0005985999999999999,
-        "redraw": true
-      },
-      "cost_usd": 0.003201296
-    },
-    {
-      "attempt": 3,
-      "plan_reused": true,
-      "repair_feedback": null,
-      "verification": {
-        "passed": true,
-        "checks": [
-          {
-            "name": "spec_format",
-            "result": "pass",
-            "detail": "the spec is a valid layered figure"
-          },
-          {
-            "name": "unknown_hidden",
-            "result": "pass",
-            "detail": "the unknown slant has no value, so it is labelled '?'"
-          },
-          {
-            "name": "answer_consistency",
-            "result": "pass",
-            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
-          },
-          {
-            "name": "values_match_notes",
-            "result": "pass",
-            "detail": "every value appears in the image notes"
-          },
-          {
-            "name": "drawn_matches_spec",
-            "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
-          }
-        ],
-        "cost": 0.0,
+        "cost": 0.00043170000000000003,
         "redraw": false
       },
-      "cost_usd": 0.0
+      "cost_usd": 0.004201896
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.007116
+  "cost_usd": 0.004202
 }

@@ -1,0 +1,284 @@
+{
+  "id": "L-02",
+  "route": "layered",
+  "route_reason": "The question is a realistic scene (lighthouse and boat) with an exact angle of depression and height that must be drawn on top of the scene.",
+  "must_show": "A lighthouse of height 75 m standing on a shore, with its top T, foot F, and a horizontal dashed sight line from T to H. A boat B on the sea, with the 30° angle of depression between the horizontal line and the sight line to the boat. The 75 m height is labelled. The distance FB is not labelled.",
+  "must_not_show": [
+    "the distance from the boat to the foot of the lighthouse (FB)",
+    "the answer 75√3 m or any other option value",
+    "the value of TH"
+  ],
+  "spec": {
+    "view": "side",
+    "scene": "A tall white lighthouse with a red top on a rocky shore, with calm blue sea in front and a small boat on the water to the right, under a clear sky.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "points": [
+      "T",
+      "F",
+      "B",
+      "H"
+    ],
+    "ground": [
+      "F",
+      "B"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "length",
+        "points": [
+          "T",
+          "F"
+        ],
+        "value": 75,
+        "show": true
+      },
+      {
+        "type": "horizontal",
+        "points": [
+          "T",
+          "H"
+        ]
+      },
+      {
+        "type": "length",
+        "points": [
+          "T",
+          "H"
+        ],
+        "value": 20,
+        "show": false
+      },
+      {
+        "type": "angle",
+        "points": [
+          "H",
+          "T",
+          "B"
+        ],
+        "value": 30,
+        "show": true
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "T",
+          "F",
+          "B"
+        ],
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "T",
+          "F"
+        ],
+        "style": "measure"
+      },
+      {
+        "points": [
+          "T",
+          "H"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "T",
+          "B"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "F",
+          "B"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "B"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "lighthouse",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "medium",
+        "extends_above": true
+      },
+      {
+        "object": "boat",
+        "kind": "point",
+        "points": [
+          "B"
+        ]
+      }
+    ],
+    "line_objects": []
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": false,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "fail",
+            "detail": "the facts do not fix the position of point(s) ['H']; add a fact (a hidden one with show false is fine) such as a length, an angle, or that the point lies on a line"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0016470999999999999
+    },
+    {
+      "attempt": 2,
+      "plan_reused": false,
+      "repair_feedback": "Your previous plan for this question failed these checks:\n- figure_solved: the facts do not fix the position of point(s) ['H']; add a fact (a hidden one with show false is fine) such as a length, an angle, or that the point lies on a line\n\nYour previous plan was:\n{\n  \"route\": \"layered\",\n  \"spec\": {\n    \"view\": \"side\",\n    \"scene\": \"A tall white lighthouse with a red top on a rocky shore, with calm blue sea in front and a small boat on the water to the right, under a clear sky.\",\n    \"style\": \"flat, colourful children's book illustration\",\n    \"background\": \"generated\",\n    \"units\": \"m\",\n    \"points\": [\n      \"T\",\n      \"F\",\n      \"B\",\n      \"H\"\n    ],\n    \"ground\": [\n      \"F\",\n      \"B\"\n    ],\n    \"circles\": [],\n    \"facts\": [\n      {\n        \"type\": \"length\",\n        \"points\": [\n          \"T\",\n          \"F\"\n        ],\n        \"value\": 75,\n        \"show\": true\n      },\n      {\n        \"type\": \"horizontal\",\n        \"points\": [\n          \"T\",\n          \"H\"\n        ]\n      },\n      {\n        \"type\": \"angle\",\n        \"points\": [\n          \"H\",\n          \"T\",\n          \"B\"\n        ],\n        \"value\": 30,\n        \"show\": true\n      },\n      {\n        \"type\": \"right_angle\",\n        \"points\": [\n          \"T\",\n          \"F\",\n          \"B\"\n        ],\n        \"show\": true\n      }\n    ],\n    \"segments\": [\n      {\n        \"points\": [\n          \"T\",\n          \"F\"\n        ],\n        \"style\": \"measure\"\n      },\n      {\n        \"points\": [\n          \"T\",\n          \"H\"\n        ],\n        \"style\": \"sight\"\n      },\n      {\n        \"points\": [\n          \"T\",\n          \"B\"\n        ],\n        \"style\": \"sight\"\n      },\n      {\n        \"points\": [\n          \"F\",\n          \"B\"\n        ],\n        \"style\": \"measure\"\n      }\n    ],\n    \"unknown\": {\n      \"type\": \"length\",\n      \"points\": [\n        \"F\",\n        \"B\"\n      ]\n    },\n    \"anchors\": [\n      {\n        \"object\": \"lighthouse\",\n        \"kind\": \"upright\",\n        \"points\": [\n          \"T\",\n          \"F\"\n        ],\n        \"width\": \"medium\",\n        \"extends_above\": true\n      },\n      {\n        \"object\": \"boat\",\n        \"kind\": \"point\",\n        \"points\": [\n          \"B\"\n        ]\n      }\n    ],\n    \"line_objects\": []\n  }\n}\n\nWrite a corrected plan that fixes these problems. Never change values given in the image notes just to make a check pass. Reply with the full JSON plan only.",
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 129.9, matching the answer '75√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A lighthouse stands on a rocky island with a sandy beach, and a small white boat sits in the water at right. Red dashed measurement lines form a right triangle with a 30° angle at the top, a vertical side labeled 75 m, and a question-marked base along the sea.",
+            "fix": "redraw",
+            "cost": 0.0005074
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "fail",
+            "detail": "the figure does not line up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: ['The diagonal measurement line cuts through the body of the lighthouse instead of meeting its base.', \"The vertical 75 m line runs through the boat's bow rather than beside it.\"]",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0005074,
+        "redraw": true
+      },
+      "cost_usd": 0.004350996
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 129.9, matching the answer '75√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.005998
+}

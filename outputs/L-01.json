@@ -1,0 +1,285 @@
+{
+  "id": "L-01",
+  "route": "layered",
+  "route_reason": "The question describes an illustrated outdoor scene with an exact trigonometry figure (angles of elevation and a measured 20 m distance) drawn on top of it.",
+  "must_show": "A flat grassy plain under a clear blue sky with a tower standing on the ground. Two observation points on the same side of the tower, 20 m apart, with dashed sight lines to the top of the tower and the angles of elevation 30° (farther point) and 60° (nearer point) marked. Right-angle mark where the tower meets the ground.",
+  "must_not_show": [
+    "the height of the tower",
+    "the answer 10√3 m",
+    "any label on the tower's height line"
+  ],
+  "spec": {
+    "view": "side",
+    "scene": "A wide flat grassy plain under a clear blue sky, with a few distant green trees on the horizon and no buildings or people.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "points": [
+      "T",
+      "F",
+      "N",
+      "G"
+    ],
+    "ground": [
+      "F",
+      "N",
+      "G"
+    ],
+    "circles": [],
+    "facts": [
+      {
+        "type": "order",
+        "points": [
+          "F",
+          "N",
+          "G"
+        ],
+        "show": false
+      },
+      {
+        "type": "right_angle",
+        "points": [
+          "T",
+          "F",
+          "N"
+        ],
+        "show": true
+      },
+      {
+        "type": "length",
+        "points": [
+          "N",
+          "G"
+        ],
+        "value": 20,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "F",
+          "N",
+          "T"
+        ],
+        "value": 60,
+        "show": true
+      },
+      {
+        "type": "angle",
+        "points": [
+          "F",
+          "G",
+          "T"
+        ],
+        "value": 30,
+        "show": true
+      }
+    ],
+    "segments": [
+      {
+        "points": [
+          "T",
+          "F"
+        ],
+        "style": "object"
+      },
+      {
+        "points": [
+          "T",
+          "N"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "T",
+          "G"
+        ],
+        "style": "sight"
+      },
+      {
+        "points": [
+          "N",
+          "G"
+        ],
+        "style": "measure"
+      }
+    ],
+    "unknown": {
+      "type": "length",
+      "points": [
+        "F",
+        "T"
+      ]
+    },
+    "anchors": [
+      {
+        "object": "tower",
+        "kind": "upright",
+        "points": [
+          "T",
+          "F"
+        ],
+        "width": "medium",
+        "extends_above": false
+      }
+    ],
+    "line_objects": [
+      "tower"
+    ]
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": false,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "fail",
+            "detail": "anchors must list at least one object in the scene, such as a tower, kite or park"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0016273
+    },
+    {
+      "attempt": 2,
+      "plan_reused": false,
+      "repair_feedback": "Your previous plan for this question failed these checks:\n- spec_format: anchors must list at least one object in the scene, such as a tower, kite or park\n\nYour previous plan was:\n{\n  \"route\": \"layered\",\n  \"spec\": {\n    \"view\": \"side\",\n    \"scene\": \"A wide flat grassy plain under a clear blue sky, with a few distant green trees on the horizon and no buildings or people.\",\n    \"style\": \"flat, colourful children's book illustration\",\n    \"background\": \"generated\",\n    \"units\": \"m\",\n    \"points\": [\n      \"T\",\n      \"F\",\n      \"N\",\n      \"G\"\n    ],\n    \"ground\": [\n      \"F\",\n      \"N\",\n      \"G\"\n    ],\n    \"circles\": [],\n    \"facts\": [\n      {\n        \"type\": \"order\",\n        \"points\": [\n          \"F\",\n          \"N\",\n          \"G\"\n        ],\n        \"show\": false\n      },\n      {\n        \"type\": \"right_angle\",\n        \"points\": [\n          \"T\",\n          \"F\",\n          \"N\"\n        ],\n        \"show\": true\n      },\n      {\n        \"type\": \"length\",\n        \"points\": [\n          \"N\",\n          \"G\"\n        ],\n        \"value\": 20,\n        \"show\": true\n      },\n      {\n        \"type\": \"angle\",\n        \"points\": [\n          \"F\",\n          \"N\",\n          \"T\"\n        ],\n        \"value\": 60,\n        \"show\": true\n      },\n      {\n        \"type\": \"angle\",\n        \"points\": [\n          \"F\",\n          \"G\",\n          \"T\"\n        ],\n        \"value\": 30,\n        \"show\": true\n      }\n    ],\n    \"segments\": [\n      {\n        \"points\": [\n          \"T\",\n          \"F\"\n        ],\n        \"style\": \"object\"\n      },\n      {\n        \"points\": [\n          \"T\",\n          \"N\"\n        ],\n        \"style\": \"sight\"\n      },\n      {\n        \"points\": [\n          \"T\",\n          \"G\"\n        ],\n        \"style\": \"sight\"\n      },\n      {\n        \"points\": [\n          \"N\",\n          \"G\"\n        ],\n        \"style\": \"measure\"\n      }\n    ],\n    \"unknown\": {\n      \"type\": \"length\",\n      \"points\": [\n        \"F\",\n        \"T\"\n      ]\n    },\n    \"anchors\": [],\n    \"line_objects\": [\n      \"tower\"\n    ]\n  }\n}\n\nWrite a corrected plan that fixes these problems. Never change values given in the image notes just to make a check pass. Reply with the full JSON plan only.",
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 17.32, matching the answer '10√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A stone tower with a flagpole-like vertical line on its left edge stands on a grassy plain. Two red dashed sight lines run from points on the horizontal ground line to the top of the vertical line.",
+            "fix": "redraw",
+            "cost": 0.0004988
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown line does not end at the top of the tower: The top of the thick brown pole ends around y=120, while the tower's battlements begin around y=200, leaving a clear gap between them.",
+            "fix": "redraw",
+            "cost": 0.0001282
+          }
+        ],
+        "cost": 0.000627,
+        "redraw": true
+      },
+      "cost_usd": 0.004413796
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec has every field in the right form"
+          },
+          {
+            "name": "figure_solved",
+            "result": "pass",
+            "detail": "the facts fix exactly one figure, which the code worked out"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown is labelled '?' and no shown value gives it away"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the unknown worked out from the figure is 17.32, matching the answer '10√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "every shown length and angle, and the unknown, measure correctly in the drawing"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.006041
+}

@@ -1,12 +1,12 @@
 {
   "id": "S-03",
   "route": "circuit",
-  "route_reason": "The question asks for the current in a series circuit, which is an electric circuit diagram with a battery, an ammeter and resistors.",
-  "must_show": "A 6 V battery connected in a single loop in series with an ammeter labelled A, resistor R1 (5 Ω) and resistor R2 (10 Ω). The resistances and the 6 V supply are shown as given in the question. The ammeter shows no reading.",
+  "route_reason": "The question asks for the current in an electric circuit with resistors in series, which is exactly what the circuit route draws.",
+  "must_show": "A series circuit with a 6 V battery, an ammeter labelled A, and resistors R1 (5 Ω) and R2 (10 Ω) connected in one loop, so the current flows through all of them.",
   "must_not_show": [
-    "the current value 0.4 A",
-    "any ammeter reading",
-    "the calculated total resistance of 15 Ω"
+    "the current value (0.4 A)",
+    "the total resistance (15 Ω)",
+    "the answer options"
   ],
   "spec": {
     "source": {
@@ -80,10 +80,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.000597
+      "cost_usd": 0.0007409000000000001
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000597
+  "cost_usd": 0.000741
 }

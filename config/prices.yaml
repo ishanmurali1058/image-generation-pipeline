@@ -6,7 +6,5 @@ llm:
 image:
   fal-ai/flux/schnell:
     per_megapixel: 0.003
-  fal-ai/z-image/turbo/controlnet:
-    per_megapixel: 0.0065
   fal-ai/flux-kontext/dev:
     per_megapixel: 0.025

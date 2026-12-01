@@ -1,8 +1,8 @@
 {
   "id": "M-01",
   "route": "chart",
-  "route_reason": "The question asks the student to read bar values and add them, so the image must be an exact bar chart.",
-  "must_show": "A vertical bar graph titled 'Trees planted by four classes' with four bars labelled Class 6, Class 7, Class 8 and Class 9, showing 8, 12, 10 and 12 trees. The y-axis runs from 0 to 14 in steps of 2 and is labelled 'Number of trees'.",
+  "route_reason": "The question asks the student to read values from a bar graph and add them, so the bars must be drawn exactly to scale.",
+  "must_show": "A vertical bar graph titled 'Trees planted by four classes' with four bars labelled Class 6, Class 7, Class 8 and Class 9, at heights 8, 12, 10 and 12. The y-axis runs from 0 to 14 in steps of 2 and is labelled 'Number of trees'.",
   "must_not_show": [
     "the total number of trees (42)",
     "the answer options",
@@ -77,10 +77,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.000563
+      "cost_usd": 0.0007369000000000001
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000563
+  "cost_usd": 0.000737
 }
