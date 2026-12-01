@@ -1,0 +1,215 @@
+{
+  "id": "M-03-controlnet",
+  "route": "layered",
+  "route_reason": "The question asks for a height from a ladder, wall and ground, so it needs a realistic scene with exact measured values (10 m and 60°) drawn on top.",
+  "must_show": "A brick wall standing upright on flat ground, with a ladder leaning against the wall. The ladder's length is marked as 10 m and the 60° angle between the ladder and the ground is marked at the base. The height where the ladder touches the wall is not labelled.",
+  "must_not_show": [
+    "the height of the ladder on the wall",
+    "the answer 5√3 m",
+    "the answer options",
+    "any value for the height on the wall"
+  ],
+  "spec": {
+    "overlay": "right_triangle",
+    "scene": "A plain brick wall standing upright on flat grass ground, with a clear blue sky behind it. No ladder in the scene.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "unknown": "height",
+    "vertical_object": "brick wall",
+    "target": null,
+    "dashed": false,
+    "base": null,
+    "height": null,
+    "slant": 10,
+    "angle": 60
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: does not keep the layout (-0.05), illustrated (detail +0.21); candidate 2: does not keep the layout (-0.13), illustrated (detail +0.21); candidate 3: does not keep the layout (-0.17), illustrated (detail +0.23)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "fail",
+            "detail": "the scene did not keep the layout's regions in place (70% matched, 75% needed)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.21)",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.03367104
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: does not keep the layout (-0.07), illustrated (detail +0.20); candidate 2: does not keep the layout (-0.23), illustrated (detail +0.27); candidate 3: does not keep the layout (-0.14), illustrated (detail +0.23)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "fail",
+            "detail": "the scene did not keep the layout's regions in place (68% matched, 75% needed)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.20)",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.03367104
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.067342
+}

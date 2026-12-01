@@ -1,0 +1,263 @@
+{
+  "id": "M-10-edit",
+  "route": "layered",
+  "route_reason": "This is an illustrated scene with exact measurements and an angle drawn on top, so the right-triangle overlay must be exact while the background is illustrated.",
+  "must_show": "A tall vertical tower standing on flat ground, with the observer's line of sight rising from a point on the ground to the top of the tower. The 20 m base distance along the ground and the 60° angle of elevation are marked. The tower's height is not labelled.",
+  "must_not_show": [
+    "the height of the tower",
+    "the answer 20√3 m or any option value"
+  ],
+  "spec": {
+    "overlay": "right_triangle",
+    "scene": "A tall tower standing upright on flat green ground under a clear sky, with a few small trees nearby and a person standing on the ground some distance away from the tower's foot, viewed from the side.",
+    "style": "flat, colourful children's book illustration",
+    "background": "edit",
+    "units": "m",
+    "unknown": "height",
+    "vertical_object": "tower",
+    "target": "top of the tower",
+    "dashed": true,
+    "base": 20,
+    "height": null,
+    "slant": null,
+    "angle": 60
+  },
+  "attempts": 2,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the height worked out from the figure is 34.64, matching the answer '20√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: keeps the layout (+0.21), illustrated (detail +0.09); candidate 2: keeps the layout (+0.21), illustrated (detail +0.04)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "pass",
+            "detail": "the scene kept the layout's regions in place (98% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.09)",
+            "fix": "redraw"
+          },
+          {
+            "name": "target_kept",
+            "result": "pass",
+            "detail": "the scene kept the top of the tower in place (91% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A tall orange cylinder stands on a green grassy field on the right side of the image. The background is a plain light blue sky.",
+            "fix": "redraw",
+            "cost": 0.0002434
+          },
+          {
+            "name": "object_correct",
+            "result": "fail",
+            "detail": "the scene does not clearly show a tower",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the objects the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0002434,
+        "redraw": true
+      },
+      "cost_usd": 0.039565
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the height worked out from the figure is 34.64, matching the answer '20√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: keeps the layout (+0.15), illustrated (detail +0.14); candidate 2: keeps the layout (+0.19), illustrated (detail +0.07)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "pass",
+            "detail": "the scene kept the layout's regions in place (97% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.14)",
+            "fix": "redraw"
+          },
+          {
+            "name": "target_kept",
+            "result": "pass",
+            "detail": "the scene kept the top of the tower in place (85% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A tall orange stone tower with small arched windows stands on a grassy green hill under a light blue sky with scattered white clouds. The tower is the main subject, placed on the right side of the scene.",
+            "fix": "redraw",
+            "cost": 0.0002134
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows a tower",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the objects the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "target_correct",
+            "result": "pass",
+            "detail": "the judge sees a top of the tower where it should be: The image shows the upper section of a square orange tower with narrow arched windows and a flat top against a blue sky.",
+            "fix": "redraw",
+            "cost": 9e-05
+          },
+          {
+            "name": "reaches_target",
+            "result": "pass",
+            "detail": "the dashed red line ends at the top of the tower: The dashed red line ends at the upper-left part of the tower, right at its top edge, where the solid red line begins.",
+            "fix": "redraw",
+            "cost": 0.00015319999999999998
+          }
+        ],
+        "cost": 0.0004566,
+        "redraw": false
+      },
+      "cost_usd": 0.03977820000000001
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.079343
+}

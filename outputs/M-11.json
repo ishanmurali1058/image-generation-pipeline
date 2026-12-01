@@ -1,28 +1,30 @@
 {
   "id": "M-11",
   "route": "layered",
-  "route_reason": "It is a realistic outdoor scene that needs exact measurements (30 m height and 60° angle) drawn on a right triangle formed by the string, the kite's height and the ground.",
-  "must_show": "An illustrated park with grass, trees and people on the ground, and a kite in the sky. A straight string runs from the ground up to the kite, with the kite's height of 30 m and the 60° angle between the string and the ground marked. The string's length is not labelled.",
+  "route_reason": "The question is a realistic scene (a kite in a park) that needs exact measurements, a 60° angle and a 30 m height drawn on top, which is a right triangle overlay.",
+  "must_show": "A park scene with green grass, trees and a clear blue sky with clouds, plus a right-triangle overlay: the ground line, a vertical line up to the kite at height 30 m, and a straight string from the ground to the kite with its 60° angle to the ground marked. The string's length is not labelled.",
   "must_not_show": [
     "the length of the string",
-    "the answer 20√3 m",
-    "the answer options"
+    "the value 20√3",
+    "any of the answer options",
+    "any text, numbers or labels in the picture"
   ],
   "spec": {
     "overlay": "right_triangle",
-    "scene": "A sunny public park with green grass, tall trees, a bench and a few people walking on a path, with a clear blue sky above.",
+    "scene": "A sunny park with green grass, several leafy trees and a few flowers on the ground, a clear blue sky with soft white clouds, and a child standing on the grass at the left edge looking up. The sky is otherwise empty, with no kite drawn in the scene.",
     "style": "flat, colourful children's book illustration",
-    "background": "generated",
+    "background": "drawn",
     "units": "m",
     "unknown": "slant",
     "vertical_object": "kite",
+    "target": null,
     "dashed": false,
     "base": null,
     "height": 30,
     "slant": null,
     "angle": 60
   },
-  "attempts": 2,
+  "attempts": 3,
   "attempt_log": [
     {
       "attempt": 1,
@@ -57,16 +59,28 @@
             "detail": "the drawn angle is 60.0°, matching the figure"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A sunny park scene shows green trees, a wooden bench beside a paved path, and two distant people on the grass. A red and blue kite flies near a large tree on the right, with a right-triangle measurement overlay (60° angle, 30 m label, and a question mark) drawn over the lower right.",
-            "cost": 0.0004524,
-            "fix": "redraw"
+            "detail": "A small boy stands on a grassy field under a bright blue sky with trees along the background. A brown and red right triangle is overlaid on the scene, with its base on the grass and a vertical leg rising beside a colorful kite.",
+            "fix": "redraw",
+            "cost": 0.0005624
           },
           {
             "name": "overlay_aligned",
             "result": "fail",
-            "detail": "the figure does not line up with the scene; trying a new generated scene",
+            "detail": "the figure does not line up with the scene",
             "fix": "redraw"
           },
           {
@@ -78,17 +92,99 @@
           {
             "name": "no_visible_defects",
             "result": "fail",
-            "detail": "the judge sees drawing errors: [\"The triangle's vertical leg and hypotenuse end at the tree trunk and tree canopy, not at the kite, which sits about 35 pixels to the right of the vertical leg.\", \"The kite string is drawn as a separate line rather than running from the triangle's apex to the kite.\"]",
+            "detail": "the judge sees drawing errors: ['The kite floats beside the vertical red line rather than sitting on its top end, and the line extends above the kite.', \"The triangle's bottom-left vertex is not at the boy's feet, so the figure does not line up with the boy's position on the ground.\"]",
             "fix": "redraw"
           }
         ],
-        "cost": 0.0004524,
+        "cost": 0.0005624,
         "redraw": true
       },
-      "cost_usd": 0.003668796
+      "cost_usd": 0.0039143960000000005
     },
     {
       "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown slant has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the slant worked out from the figure is 34.64, matching the answer '20√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A cartoon boy in a blue shirt and shorts stands on a grassy park under a blue sky with trees and a cloud. A bright orange kite flies on the right, with its string trailing down toward the ground.",
+            "fix": "redraw",
+            "cost": 0.0004434
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown slanted line does not end at the kite: The brown slanted line ends at the top of the red vertical stick, which sits to the left of the kite, leaving a gap between them.",
+            "fix": "redraw",
+            "cost": 0.00015519999999999998
+          }
+        ],
+        "cost": 0.0005985999999999999,
+        "redraw": true
+      },
+      "cost_usd": 0.003201296
+    },
+    {
+      "attempt": 3,
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
@@ -118,39 +214,15 @@
             "name": "drawn_matches_spec",
             "result": "pass",
             "detail": "the drawn angle is 60.0°, matching the figure"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "A park scene with tall trees, a winding path, a bench, and two people walking near a child. A yellow-orange kite flies high on the right, and a red right-triangle with a brown hypotenuse line is drawn over it.",
-            "cost": 0.00035539999999999997,
-            "fix": "redraw"
-          },
-          {
-            "name": "overlay_aligned",
-            "result": "pass",
-            "detail": "the figure lines up with the scene"
-          },
-          {
-            "name": "no_text_in_scene",
-            "result": "pass",
-            "detail": "the judge sees no text in the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
-            "fix": "redraw"
           }
         ],
-        "cost": 0.00035539999999999997,
+        "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0029295960000000005
+      "cost_usd": 0.0
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.006598
+  "cost_usd": 0.007116
 }

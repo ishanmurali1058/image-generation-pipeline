@@ -1,32 +1,189 @@
 {
   "id": "M-12",
   "route": "layered",
-  "route_reason": "The scene is a realistic house wall, and the exact lengths 15 m and 12 m must be drawn on a right triangle formed by the ladder, wall and ground.",
-  "must_show": "An illustrated brick house wall with a window about 12 m above flat ground, with a ladder from the ground to the window drawn as a straight slanted line. The length 15 m and height 12 m are marked. The distance from the foot of the ladder to the wall is not labelled.",
+  "route_reason": "The question describes a realistic scene (a ladder against a house wall) and needs exact measurements drawn on a right triangle formed by the ladder, wall and ground.",
+  "must_show": "An illustrated house wall with a window, a ground line in front of the wall, and a ladder leaning from the ground up to the window. The ladder length (15 m) and the window height (12 m) are marked. The distance from the foot of the ladder to the wall is not labelled.",
   "must_not_show": [
-    "the horizontal distance from the foot of the ladder to the wall",
-    "any number or label for the base distance",
-    "the answer 9 m"
+    "the distance from the foot of the ladder to the wall (the answer, 9 m)",
+    "any of the answer options other than the given lengths 15 m and 12 m"
   ],
   "spec": {
     "overlay": "right_triangle",
-    "scene": "A plain brick house wall with a single window, seen from the front, standing on flat grassy ground under a clear sky. The window is high on the wall. Nothing is leaning against the wall.",
+    "scene": "A plain house wall made of bricks in the daytime, with one square window about two-thirds of the way up. A flat grassy ground area runs along the bottom of the wall in front of it. Clear sky above. No ladder in the picture.",
     "style": "flat, colourful children's book illustration",
-    "background": "generated",
+    "background": "drawn",
     "units": "m",
     "unknown": "base",
     "vertical_object": "brick wall",
+    "target": "window",
     "dashed": false,
     "base": null,
     "height": 12,
     "slant": 15,
     "angle": null
   },
-  "attempts": 1,
+  "attempts": 3,
   "attempt_log": [
     {
       "attempt": 1,
       "plan_reused": false,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown base has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the base worked out from the figure is 9, matching the answer '9 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 53.1°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A brown ladder-like line runs diagonally from the grass on the left up to the top-left corner of a red brick wall, forming a right triangle with the ground. A small right-angle marker sits where the ground meets the wall, and a blue ladder leans against the wall's face.",
+            "fix": "redraw",
+            "cost": 0.0003011
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "pass",
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "fail",
+            "detail": "the thick brown slanted line does not end at the window: There is no window in the picture; the brown slanted line ends at the top-left corner of the brick wall.",
+            "fix": "redraw",
+            "cost": 9.76e-05
+          }
+        ],
+        "cost": 0.0003987,
+        "redraw": true
+      },
+      "cost_usd": 0.0035463960000000003
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown base has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the base worked out from the figure is 9, matching the answer '9 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 53.1°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A brick house with a pitched roof and a small window stands on the left, with a metal ladder leaning against its front. A red right-triangle overlay with a brown diagonal line runs from the ground to the top of a separate brick pillar on the right.",
+            "fix": "redraw",
+            "cost": 0.0006051
+          },
+          {
+            "name": "overlay_aligned",
+            "result": "fail",
+            "detail": "the figure does not line up with the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "fail",
+            "detail": "the judge sees text in the scene: '15 m, 12 m, ?'",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: [\"The brown diagonal line crosses in front of the house wall instead of resting against it, and the ladder's rungs show through the overlay.\", \"The red base line sits lower than the house and pillar bases, so the triangle's ground line does not match the ground the buildings stand on.\", \"The red vertical leg is drawn at x≈553, just left of the pillar, so it does not meet the pillar's base or edge.\"]",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0006051,
+        "redraw": true
+      },
+      "cost_usd": 0.0032699960000000003
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
       "repair_feedback": null,
       "verification": {
         "passed": true,
@@ -55,39 +212,15 @@
             "name": "drawn_matches_spec",
             "result": "pass",
             "detail": "the drawn angle is 53.1°, matching the figure"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "A brown diagonal line runs from the ground at the base of a large brick wall up past its top-right corner, with a red vertical line and a red horizontal line marking the height and base of a shorter adjacent wall. The scene shows a brick building with a window on a grassy, sunny landscape.",
-            "cost": 0.0004486,
-            "fix": "redraw"
-          },
-          {
-            "name": "overlay_aligned",
-            "result": "pass",
-            "detail": "the figure lines up with the scene"
-          },
-          {
-            "name": "no_text_in_scene",
-            "result": "pass",
-            "detail": "the judge sees no text in the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
-            "fix": "redraw"
           }
         ],
-        "cost": 0.0004486,
+        "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.003574696
+      "cost_usd": 0.0
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.003575
+  "cost_usd": 0.006816
 }

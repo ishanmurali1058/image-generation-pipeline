@@ -1,0 +1,171 @@
+{
+  "id": "M-14-controlnet",
+  "route": "layered",
+  "route_reason": "The question describes a realistic scene (a broken tree) with exact measurements and an angle, so the layered route draws the scene and the right-triangle overlay with the exact base and angle.",
+  "must_show": "An upright tree trunk standing on flat ground, with the upper part broken and bent down so the broken top touches the ground 8 m from the foot of the tree, making a 30° angle with the ground. The 8 m base and the 30° angle are marked. The total original height is not labelled.",
+  "must_not_show": [
+    "the total height of the tree before it broke",
+    "the value of the remaining trunk height or the length of the broken part",
+    "any answer option"
+  ],
+  "spec": {
+    "overlay": "right_triangle",
+    "scene": "A tall tree in an open grassy field under a clear blue sky, with the trunk standing upright, its upper part snapped and hanging down toward the ground, and no other objects nearby.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "unknown": null,
+    "vertical_object": "tree trunk",
+    "target": "broken top touching the ground",
+    "dashed": false,
+    "base": 8,
+    "height": null,
+    "slant": null,
+    "angle": 30
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "fail",
+            "detail": "the height worked out from the figure is 4.62, but the answer is '8√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "attempt": 2,
+      "plan_reused": false,
+      "repair_feedback": "Your previous plan for this question failed these checks:\n- answer_consistency: the height worked out from the figure is 4.62, but the answer is '8√3 m'\n\nYour previous plan was:\n{\n  \"route\": \"layered\",\n  \"spec\": {\n    \"overlay\": \"right_triangle\",\n    \"scene\": \"A tall tree in an open grassy field under a clear blue sky, with the trunk standing upright, its upper part snapped and hanging down toward the ground, and no other objects nearby.\",\n    \"style\": \"flat, colourful children's book illustration\",\n    \"background\": \"controlnet\",\n    \"units\": \"m\",\n    \"unknown\": \"height\",\n    \"vertical_object\": \"tree trunk\",\n    \"target\": \"broken top touching the ground\",\n    \"dashed\": false,\n    \"base\": 8,\n    \"height\": null,\n    \"slant\": null,\n    \"angle\": 30\n  }\n}\n\nWrite a corrected plan that fixes these problems. Never change values given in the image notes just to make a check pass. Reply with the full JSON plan only.",
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "skipped",
+            "detail": "the figure has no unknown"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 30.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: does not keep the layout (-0.20), illustrated (detail +0.09); candidate 2: does not keep the layout (-0.20), illustrated (detail +0.08); candidate 3: does not keep the layout (-0.26), illustrated (detail +0.10)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "fail",
+            "detail": "the scene did not keep the layout's regions in place (65% matched, 75% needed)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.09)",
+            "fix": "redraw"
+          },
+          {
+            "name": "target_kept",
+            "result": "fail",
+            "detail": "the scene did not keep the broken top touching the ground in place (50% matched, 70% needed)",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": true
+      },
+      "cost_usd": 0.03497404
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "skipped",
+            "detail": "the figure has no unknown"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 30.0°, matching the figure"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.034974
+}

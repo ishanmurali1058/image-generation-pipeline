@@ -1,21 +1,21 @@
 {
   "id": "S-05",
   "route": "illustration",
-  "route_reason": "The question is about recognising familiar animals in a scene, and nothing the student reads from the picture needs to be exact.",
-  "must_show": "A forest scene with a tiger, a deer, an eagle and a snake, each clearly recognisable, with green plants and trees around them and no food items showing what any animal eats.",
+  "route_reason": "The student must recognise each animal from the picture to pick the plant-eater, and the scene needs no exact measurements or readable text.",
+  "must_show": "A forest scene with a tiger, a deer, an eagle and a snake, each clearly visible and easy to tell apart, with no text or labels",
   "must_not_show": [
-    "any text, labels or names of the animals",
-    "food such as meat, prey or fruit that would reveal each animal's diet",
-    "numbers or signs"
+    "any text, names or labels on the animals",
+    "food, prey or plants being eaten, which would reveal each animal's diet",
+    "any marking that singles out the correct animal"
   ],
   "spec": {
-    "prompt": "A lush green forest scene in daytime with tall trees, ferns and bushes. A tiger stands at the left edge near a tree trunk. A spotted deer stands in a sunny clearing in the centre, with its head slightly raised. A large eagle perches on a branch at the upper right. A snake lies coiled on a rock at the lower right. Each animal is clearly visible and separate from the others, with no food or prey shown.",
+    "prompt": "A lush green forest scene in daylight, with tall trees, ferns and a small stream. A striped tiger stands on the left near some rocks. A spotted deer with antlers stands in a clearing in the centre-right. A large eagle with spread wings perches on a branch above. A long snake lies coiled on the forest floor at the lower right. Each animal is clearly visible, shown in full, and easy to tell apart. The composition is balanced and uncluttered, with no text, letters, numbers, labels or signs.",
     "style": "flat, colourful children's book illustration",
     "must_contain": [
       "a tiger",
-      "a spotted deer",
-      "an eagle on a branch",
-      "a snake coiled on a rock"
+      "a deer with antlers",
+      "an eagle",
+      "a snake"
     ],
     "answer_from_image": true
   },
@@ -41,8 +41,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A cartoon forest clearing with grass and bushes. A tiger stands on the left, a spotted deer with antlers stands in the centre, and a bird of prey perches on a branch at the upper right. A snake is coiled on a rock at the lower right.",
-            "cost": 0.00026510000000000005
+            "detail": "A lush green forest clearing with a tiger standing on rocks at the left and two deer, one spotted and one brown, on the grass. A bald eagle swoops down from the top, and a snake coils along the grass at the lower right beside a small stream.",
+            "cost": 0.00023760000000000003
           },
           {
             "name": "safety",
@@ -81,13 +81,13 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.00026510000000000005,
+        "cost": 0.00023760000000000003,
         "redraw": false
       },
-      "cost_usd": 0.003215696
+      "cost_usd": 0.0032387960000000004
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.003216
+  "cost_usd": 0.003239
 }

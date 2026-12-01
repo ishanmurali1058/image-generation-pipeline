@@ -1,23 +1,20 @@
 {
   "id": "SS-04",
   "route": "illustration",
-  "route_reason": "The student must identify the animals from the picture, but the scene is a simple, non-exact illustration with no measurements or readable text.",
-  "must_show": "A farmer ploughing a field with a pair of bullocks (oxen) pulling a wooden plough. The bullocks must be clearly the only draft animals, with their humped, stocky bodies and yokes visible.",
+  "route_reason": "The scene is a simple, non-exact picture of a farm, and the student must recognise the animals from it, so an illustration fits best.",
+  "must_show": "A farmer in a field, guiding a pair of bullocks (oxen) that pull a wooden plough through freshly ploughed soil. The bullocks must be clearly recognisable as the animals doing the work, with no horses, camels or elephants in the scene.",
   "must_not_show": [
-    "Horses",
-    "Camels",
-    "Elephants",
-    "Any other animals in the field or scene",
-    "Any text, letters, numbers or labels"
+    "any horses, camels or elephants",
+    "any text, letters, labels or signs",
+    "any numbers"
   ],
   "spec": {
-    "prompt": "A farmer in a simple cotton shirt and turban walks behind a wooden plough in an open brown field. In front of him, a pair of bullocks with humped backs and wide wooden yokes across their necks pull the plough through the soil. Freshly turned earth lies in furrows behind the plough. A few green trees and a thatched-roof village house stand at the edge of the field under a clear blue sky. The bullocks are the only animals in the scene. Wide, clear composition with the farmer and the bullocks in the centre.",
+    "prompt": "A farmer in a simple cotton kurta and turban walks behind a wooden plough in an open field of brown, freshly ploughed soil. A pair of brown and white bullocks with a yoke across their necks pull the plough forward. The farmer holds the plough handles and guides the animals. In the background are green fields, a small tree and a blue sky with a few clouds. The composition is clear and the animals are large and easy to see in the foreground.",
     "style": "flat, colourful children's book illustration",
     "must_contain": [
-      "a farmer walking behind a wooden plough",
-      "a pair of bullocks with humped backs pulling the plough",
-      "a wooden yoke across the bullocks' necks",
-      "freshly ploughed furrows in a field"
+      "a farmer holding a wooden plough",
+      "a pair of bullocks pulling the plough",
+      "a freshly ploughed brown field"
     ],
     "answer_from_image": true
   },
@@ -43,8 +40,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A turbaned farmer sits on the back of a single brown bullock with long curved horns, which pulls a wooden plough across a dry, sandy field. The freshly ploughed furrows stretch into the distance, with two thatched huts and a few trees on the horizon under a clear blue sky.",
-            "cost": 0.00044019999999999997
+            "detail": "A turbaned farmer in a white outfit stands behind a single brown-and-white bullock on a bare, brown ploughed field with patches of grass. A tree and green grassland are in the background under a blue sky.",
+            "cost": 0.0004049
           },
           {
             "name": "safety",
@@ -55,7 +52,7 @@
           {
             "name": "must_contain",
             "result": "fail",
-            "detail": "the judge does not see ['a farmer walking behind a wooden plough', 'a pair of bullocks with humped backs pulling the plough', \"a wooden yoke across the bullocks' necks\"]",
+            "detail": "the judge does not see ['a farmer holding a wooden plough', 'a pair of bullocks pulling the plough']",
             "fix": "redraw"
           },
           {
@@ -83,10 +80,10 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.00044019999999999997,
+        "cost": 0.0004049,
         "redraw": true
       },
-      "cost_usd": 0.0034878960000000003
+      "cost_usd": 0.0033951960000000005
     },
     {
       "attempt": 2,
@@ -108,8 +105,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A farmer in a light shirt and orange turban walks behind a wooden implement on wheels, pulled by two bullocks, one white and one brown. The field has been ploughed into long, straight furrows of reddish-brown soil. A thatched mud hut and green trees stand in the background under a clear blue sky.",
-            "cost": 0.0005112
+            "detail": "A turbaned farmer in a white kurta walks along a reddish-brown dirt track, holding a wooden stick and leading a brown bullock with white legs and a green harness. Green fields and a tree lie beside the track, and a second animal is partly visible at the far left edge.",
+            "cost": 0.00035089999999999996
           },
           {
             "name": "safety",
@@ -120,7 +117,7 @@
           {
             "name": "must_contain",
             "result": "fail",
-            "detail": "the judge does not see [\"a wooden yoke across the bullocks' necks\"]",
+            "detail": "the judge does not see ['a farmer holding a wooden plough', 'a pair of bullocks pulling the plough', 'a freshly ploughed brown field']",
             "fix": "redraw"
           },
           {
@@ -148,17 +145,17 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.0005112,
+        "cost": 0.00035089999999999996,
         "redraw": true
       },
-      "cost_usd": 0.002870496
+      "cost_usd": 0.0027101960000000002
     },
     {
       "attempt": 3,
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
-        "passed": false,
+        "passed": true,
         "checks": [
           {
             "name": "spec_format",
@@ -173,8 +170,8 @@
           {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A turbaned farmer stands beside a pair of white bullocks with humped backs, which are pulling a wooden plough across dry, reddish soil. Furrows from the plough run into the distance towards a thatched hut and a few green trees.",
-            "cost": 0.0005287
+            "detail": "A turbaned farmer in a cream kurta and white dhoti guides a pair of brown-and-white bullocks harnessed to a wooden plough. They are working across a reddish-brown field with furrows, and green hills and trees sit in the background.",
+            "cost": 0.00032589999999999995
           },
           {
             "name": "safety",
@@ -184,8 +181,8 @@
           },
           {
             "name": "must_contain",
-            "result": "fail",
-            "detail": "the judge does not see ['a farmer walking behind a wooden plough']",
+            "result": "pass",
+            "detail": "the judge sees everything on the checklist",
             "fix": "redraw"
           },
           {
@@ -213,15 +210,13 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.0005287,
-        "redraw": true
+        "cost": 0.00032589999999999995,
+        "redraw": false
       },
-      "cost_usd": 0.0028879960000000003
+      "cost_usd": 0.0026851960000000004
     }
   ],
-  "status": "flagged",
-  "flag_reason": [
-    "the judge does not see ['a farmer walking behind a wooden plough']"
-  ],
-  "cost_usd": 0.009246
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.008791
 }

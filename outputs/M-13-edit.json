@@ -1,0 +1,277 @@
+{
+  "id": "M-13-edit",
+  "route": "layered",
+  "route_reason": "The question is set in a realistic park scene and needs exact measurements (the 2 m height and 30° angle) drawn over it, which is the layered route's purpose.",
+  "must_show": "An illustrated park with grass, trees and a sunny sky, with a wooden play tower on the left whose top is 2 m above the ground. The tower is upright and the ground is flat, so a slanted line from the tower top to the ground can be drawn over it.",
+  "must_not_show": [
+    "the slide's length",
+    "the answer 4 m",
+    "any slide or slanted line in the scene (the code draws it)",
+    "any numbers, labels or words"
+  ],
+  "spec": {
+    "overlay": "right_triangle",
+    "scene": "A sunny children's playground in a park with green grass, a few trees and a blue sky. On the left stands a wooden play tower with a small platform at its top, and a few children play on the grass nearby. No slide or slanted line is drawn in the scene.",
+    "style": "flat, colourful children's book illustration",
+    "background": "drawn",
+    "units": "m",
+    "unknown": "slant",
+    "vertical_object": "play tower",
+    "target": null,
+    "dashed": false,
+    "base": null,
+    "height": 2,
+    "slant": null,
+    "angle": 30
+  },
+  "attempts": 3,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown slant has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the slant worked out from the figure is 4, matching the answer '4 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 30.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: keeps the layout (+0.09), illustrated (detail +0.04); candidate 2: keeps the layout (+0.16), illustrated (detail +0.09)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "pass",
+            "detail": "the scene kept the layout's regions in place (91% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.09)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "The image shows a tall, orange cylindrical column with several small round holes, standing on green grass under a blue sky with two white clouds. It looks more like a pillar or log than a play tower, with no platforms, steps, or play features.",
+            "fix": "redraw",
+            "cost": 0.000288
+          },
+          {
+            "name": "object_correct",
+            "result": "fail",
+            "detail": "the scene does not clearly show a play tower",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the objects the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.000288,
+        "redraw": true
+      },
+      "cost_usd": 0.0396096
+    },
+    {
+      "attempt": 2,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": false,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown slant has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the slant worked out from the figure is 4, matching the answer '4 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 30.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: keeps the layout (+0.20), illustrated (detail +0.12); candidate 2: keeps the layout (+0.00), illustrated (detail +0.09)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "pass",
+            "detail": "the scene kept the layout's regions in place (95% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.12)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A tall, narrow wooden post stands on the right side of a grassy field under a pale blue sky. The left side of the image is empty sky and grass.",
+            "fix": "redraw",
+            "cost": 0.0001835
+          },
+          {
+            "name": "object_correct",
+            "result": "fail",
+            "detail": "the scene does not clearly show a play tower",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the objects the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0001835,
+        "redraw": true
+      },
+      "cost_usd": 0.03950510000000001
+    },
+    {
+      "attempt": 3,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown slant has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the slant worked out from the figure is 4, matching the answer '4 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 30.0°, matching the figure"
+          }
+        ],
+        "cost": 0.0,
+        "redraw": false
+      },
+      "cost_usd": 0.0
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.079115
+}

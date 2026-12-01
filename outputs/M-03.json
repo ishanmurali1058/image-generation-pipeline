@@ -1,95 +1,34 @@
 {
   "id": "M-03",
   "route": "layered",
-  "route_reason": "The question is set in a realistic scene (a ladder against a brick wall) and needs exact measurements (10 m and 60°) drawn on a right triangle.",
-  "must_show": "An illustrated brick wall standing on flat ground, with a ladder leaning against the wall from the ground. The ladder is labelled 10 m along its length, and the 60° angle between the ladder and the ground is marked. The height up the wall is not labelled.",
+  "route_reason": "The question asks for a height from a ladder, wall and ground, so it needs a realistic scene with exact measured values (10 m and 60°) drawn on top.",
+  "must_show": "A brick wall standing upright on flat ground, with a ladder leaning against the wall. The ladder's length is marked as 10 m and the 60° angle between the ladder and the ground is marked at the base. The height where the ladder touches the wall is not labelled.",
   "must_not_show": [
     "the height of the ladder on the wall",
-    "any of the answer options (5 m, 5√3 m, 10√3 m, 10 m)",
-    "the value 5√3"
+    "the answer 5√3 m",
+    "the answer options",
+    "any value for the height on the wall"
   ],
   "spec": {
     "overlay": "right_triangle",
-    "scene": "A plain brick wall standing on flat grass ground under a clear blue sky, seen from the side. Nothing is leaning against the wall in the background.",
+    "scene": "A plain brick wall standing upright on flat grass ground, with a clear blue sky behind it. No ladder in the scene.",
     "style": "flat, colourful children's book illustration",
     "background": "generated",
     "units": "m",
     "unknown": "height",
     "vertical_object": "brick wall",
+    "target": null,
     "dashed": false,
     "base": null,
     "height": null,
     "slant": 10,
     "angle": 60
   },
-  "attempts": 2,
+  "attempts": 1,
   "attempt_log": [
     {
       "attempt": 1,
       "plan_reused": false,
-      "repair_feedback": null,
-      "verification": {
-        "passed": false,
-        "checks": [
-          {
-            "name": "spec_format",
-            "result": "pass",
-            "detail": "the spec is a valid layered figure"
-          },
-          {
-            "name": "unknown_hidden",
-            "result": "pass",
-            "detail": "the unknown height has no value, so it is labelled '?'"
-          },
-          {
-            "name": "answer_consistency",
-            "result": "pass",
-            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
-          },
-          {
-            "name": "values_match_notes",
-            "result": "pass",
-            "detail": "every value appears in the image notes"
-          },
-          {
-            "name": "drawn_matches_spec",
-            "result": "pass",
-            "detail": "the drawn angle is 60.0°, matching the figure"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "A brown ladder leans from the grass to the upper right, drawn over a long red brick wall, with a red right triangle marking the angle and height. The red base line runs along the ground but does not follow the wall's base edge.",
-            "cost": 0.00040110000000000005,
-            "fix": "redraw"
-          },
-          {
-            "name": "overlay_aligned",
-            "result": "fail",
-            "detail": "the figure does not line up with the scene; trying a new generated scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_text_in_scene",
-            "result": "pass",
-            "detail": "the judge sees no text in the scene",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "fail",
-            "detail": "the judge sees drawing errors: [\"The red ground line is horizontal while the wall's base slopes with perspective, so the figure does not sit on the same ground plane as the wall.\", 'The ladder crosses the wall face instead of resting against it, so it appears to float in front of the wall.']",
-            "fix": "redraw"
-          }
-        ],
-        "cost": 0.00040110000000000005,
-        "redraw": true
-      },
-      "cost_usd": 0.0034867960000000003
-    },
-    {
-      "attempt": 2,
-      "plan_reused": true,
       "repair_feedback": null,
       "verification": {
         "passed": true,
@@ -120,16 +59,29 @@
             "detail": "the drawn angle is 60.0°, matching the figure"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A brick wall stands on a grassy field under a light blue sky, with a brown slanted line running from the ground to the top-left corner of the wall. Red lines trace the wall's left edge and the ground beneath it, with a right-angle mark at the base.",
-            "cost": 0.00030010000000000003,
-            "fix": "redraw"
+            "detail": "A cartoon scene shows a brick column on a grassy field with a ladder leaning against its left face, and a brown ladder-length line runs from the ground to the top of the wall. A red right triangle, with a 60° angle at the ground and a right-angle mark at the wall base, is overlaid on the scene, with a large brick wall at the far right.",
+            "fix": "redraw",
+            "cost": 0.00037410000000000004
           },
           {
             "name": "overlay_aligned",
             "result": "pass",
-            "detail": "the figure lines up with the scene"
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
           },
           {
             "name": "no_text_in_scene",
@@ -144,13 +96,13 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.00030010000000000003,
+        "cost": 0.00037410000000000004,
         "redraw": false
       },
-      "cost_usd": 0.0028104960000000004
+      "cost_usd": 0.0035708960000000005
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.006297
+  "cost_usd": 0.003571
 }

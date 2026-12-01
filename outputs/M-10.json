@@ -1,21 +1,21 @@
 {
   "id": "M-10",
   "route": "layered",
-  "route_reason": "The question is a realistic scene (a tower and an observer) that needs exact measurements and an angle drawn on top, which is the layered route's purpose.",
-  "must_show": "A tall vertical tower standing on flat ground, with an observer standing on the ground 20 m from its foot. A line of sight rises from the observer's eye to the top of the tower, with the 20 m ground distance and the 60° angle of elevation marked. The tower's height is not labelled.",
+  "route_reason": "This is an illustrated scene with exact measurements and an angle drawn on top, so the right-triangle overlay must be exact while the background is illustrated.",
+  "must_show": "A tall vertical tower standing on flat ground, with the observer's line of sight rising from a point on the ground to the top of the tower. The 20 m base distance along the ground and the 60° angle of elevation are marked. The tower's height is not labelled.",
   "must_not_show": [
     "the height of the tower",
-    "the value 20√3",
-    "any answer option"
+    "the answer 20√3 m or any option value"
   ],
   "spec": {
     "overlay": "right_triangle",
-    "scene": "A tall stone tower standing upright on flat green ground under a clear blue sky, with a person standing on the grass some distance away from the base of the tower, viewed from the side.",
+    "scene": "A tall tower standing upright on flat green ground under a clear sky, with a few small trees nearby and a person standing on the ground some distance away from the tower's foot, viewed from the side.",
     "style": "flat, colourful children's book illustration",
     "background": "generated",
     "units": "m",
     "unknown": "height",
     "vertical_object": "tower",
+    "target": "top of the tower",
     "dashed": true,
     "base": 20,
     "height": null,
@@ -57,16 +57,29 @@
             "detail": "the drawn angle is 60.0°, matching the figure"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A stone tower with crenellated top and arched windows stands on a grassy hill under a blue sky, with a small figure at the doorway. A red right triangle with a dashed hypotenuse is overlaid, with its vertical side running along the tower's left edge and its horizontal base along the ground.",
-            "cost": 0.0003119,
-            "fix": "redraw"
+            "detail": "A boy stands on grassy ground near a tall wooden utility pole, with a wire running from the pole's top off to the left. Red measurement lines form a right triangle from the boy's position to the pole's base and top, with a 60° angle marked at the ground.",
+            "fix": "redraw",
+            "cost": 0.00029289999999999996
           },
           {
             "name": "overlay_aligned",
             "result": "pass",
-            "detail": "the figure lines up with the scene"
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
           },
           {
             "name": "no_text_in_scene",
@@ -79,15 +92,22 @@
             "result": "pass",
             "detail": "the judge sees no drawing errors",
             "fix": "redraw"
+          },
+          {
+            "name": "reaches_target",
+            "result": "pass",
+            "detail": "the dashed red line ends at the top of the tower: The dashed red line ends at the top of the red vertical line beside the orange pole, which is the top of the tower structure.",
+            "fix": "redraw",
+            "cost": 0.0003122
           }
         ],
-        "cost": 0.0003119,
+        "cost": 0.0006050999999999999,
         "redraw": false
       },
-      "cost_usd": 0.0035189960000000004
+      "cost_usd": 0.0037997960000000002
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.003519
+  "cost_usd": 0.0038
 }

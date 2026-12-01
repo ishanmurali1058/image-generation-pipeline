@@ -1,12 +1,11 @@
 {
   "id": "SS-02",
   "route": "map",
-  "route_reason": "The question asks the student to identify one shaded state on an outline map of India, which is exactly what the map route draws.",
-  "must_show": "An outline map of India with the state of Assam shaded in, and no state names written on the map.",
+  "route_reason": "The question asks the student to identify a shaded state on an outline map of India, which is exactly what the map route supports.",
+  "must_show": "An outline map of India with only the state of Assam shaded. No other state is coloured, and no state names are written on the map.",
   "must_not_show": [
-    "The name of the shaded state (Assam)",
-    "Labels for Kerala, West Bengal or Karnataka, since these are options",
-    "Any text that reveals the answer, such as a tea-related caption"
+    "the name of the shaded state in the title or on the map",
+    "names of any of the four options (Assam, Kerala, West Bengal, Karnataka) written on the map"
   ],
   "spec": {
     "shaded": [
@@ -59,10 +58,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0004889
+      "cost_usd": 0.000509
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000489
+  "cost_usd": 0.000509
 }

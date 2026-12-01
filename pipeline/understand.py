@@ -121,8 +121,9 @@ For the layered route, the spec has these fields for every figure:
 - unknown: what the student must find.
 
 For a right_triangle overlay, also include:
-{"vertical_object": "brick wall", "dashed": false, "base": null, "height": null, "slant": 10, "angle": 60}
+{"vertical_object": "brick wall", "target": null, "dashed": false, "base": null, "height": null, "slant": 10, "angle": 60}
 - vertical_object: the upright thing, such as a brick wall, tower or tree. For a kite, use "kite".
+- target: what the slanted line must reach, such as "window sill" or "top of the tower"; null if it simply leans against the object.
 - dashed: true for a line of sight (angle of elevation); false for a ladder, string or slide.
 - base, height, slant, angle: give only the values the student is told; set the rest to null.
 - unknown: base, height, slant, angle or null. It must be null above.

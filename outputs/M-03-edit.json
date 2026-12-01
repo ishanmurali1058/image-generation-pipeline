@@ -1,0 +1,136 @@
+{
+  "id": "M-03-edit",
+  "route": "layered",
+  "route_reason": "The question asks for a height from a ladder, wall and ground, so it needs a realistic scene with exact measured values (10 m and 60°) drawn on top.",
+  "must_show": "A brick wall standing upright on flat ground, with a ladder leaning against the wall. The ladder's length is marked as 10 m and the 60° angle between the ladder and the ground is marked at the base. The height where the ladder touches the wall is not labelled.",
+  "must_not_show": [
+    "the height of the ladder on the wall",
+    "the answer 5√3 m",
+    "the answer options",
+    "any value for the height on the wall"
+  ],
+  "spec": {
+    "overlay": "right_triangle",
+    "scene": "A plain brick wall standing upright on flat grass ground, with a clear blue sky behind it. No ladder in the scene.",
+    "style": "flat, colourful children's book illustration",
+    "background": "edit",
+    "units": "m",
+    "unknown": "height",
+    "vertical_object": "brick wall",
+    "target": null,
+    "dashed": false,
+    "base": null,
+    "height": null,
+    "slant": 10,
+    "angle": 60
+  },
+  "attempts": 1,
+  "attempt_log": [
+    {
+      "attempt": 1,
+      "plan_reused": true,
+      "repair_feedback": null,
+      "verification": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "spec_format",
+            "result": "pass",
+            "detail": "the spec is a valid layered figure"
+          },
+          {
+            "name": "unknown_hidden",
+            "result": "pass",
+            "detail": "the unknown height has no value, so it is labelled '?'"
+          },
+          {
+            "name": "answer_consistency",
+            "result": "pass",
+            "detail": "the height worked out from the figure is 8.66, matching the answer '5√3 m'"
+          },
+          {
+            "name": "values_match_notes",
+            "result": "pass",
+            "detail": "every value appears in the image notes"
+          },
+          {
+            "name": "drawn_matches_spec",
+            "result": "pass",
+            "detail": "the drawn angle is 60.0°, matching the figure"
+          },
+          {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
+            "name": "layout_clean",
+            "result": "pass",
+            "detail": "the layout had no text or lines, and fitted the picture"
+          },
+          {
+            "name": "best_candidate",
+            "result": "pass",
+            "detail": "candidate 1: keeps the layout (+0.23), illustrated (detail +0.17); candidate 2: keeps the layout (+0.01), illustrated (detail +0.12)"
+          },
+          {
+            "name": "structure_kept",
+            "result": "pass",
+            "detail": "the scene kept the layout's regions in place (98% matched)",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_illustrated",
+            "result": "pass",
+            "detail": "the scene added detail over the sketch (+0.17)",
+            "fix": "redraw"
+          },
+          {
+            "name": "judge_description",
+            "result": "pass",
+            "detail": "A tall orange brick wall stands on the right side of the image, rising from green grass under a light blue sky. The left side of the picture is empty blue sky with no measurement marks.",
+            "fix": "redraw",
+            "cost": 0.0001276
+          },
+          {
+            "name": "object_correct",
+            "result": "pass",
+            "detail": "the scene shows a brick wall",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_extra_objects",
+            "result": "pass",
+            "detail": "the scene has none of the objects the code draws itself",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_text_in_scene",
+            "result": "pass",
+            "detail": "the judge sees no text in the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "no_visible_defects",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
+            "fix": "redraw"
+          }
+        ],
+        "cost": 0.0001276,
+        "redraw": false
+      },
+      "cost_usd": 0.039449200000000004
+    }
+  ],
+  "status": "accepted",
+  "flag_reason": null,
+  "cost_usd": 0.039449
+}

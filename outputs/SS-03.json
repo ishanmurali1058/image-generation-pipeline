@@ -1,12 +1,12 @@
 {
   "id": "SS-03",
   "route": "map",
-  "route_reason": "The question asks the student to identify a shaded state on an outline map of India, which is exactly what the map route draws.",
-  "must_show": "Outline map of India with Gujarat shaded and no state names written on it",
+  "route_reason": "The question asks the student to identify a shaded state on a map of India, which is exactly what the map route supports.",
+  "must_show": "An outline map of India with only Gujarat shaded, and no state names written on the map",
   "must_not_show": [
-    "the name Gujarat written on the map",
-    "names of the options (Andhra Pradesh, Tamil Nadu, Maharashtra)",
-    "any state labels, since the image notes ask for none"
+    "The name Gujarat written on the map",
+    "Names of the option states (Andhra Pradesh, Tamil Nadu, Maharashtra)",
+    "Any coastline lengths or ranking information"
   ],
   "spec": {
     "shaded": [
@@ -59,10 +59,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0004604
+      "cost_usd": 0.000495
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.00046
+  "cost_usd": 0.000495
 }

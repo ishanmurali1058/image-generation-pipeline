@@ -1,21 +1,23 @@
 {
   "id": "M-13",
   "route": "layered",
-  "route_reason": "The question is a realistic park scene that needs exact measurements (2 m height and 30° angle) drawn on top, so the layered route fits.",
-  "must_show": "An illustrated park with a vertical play-tower platform on the left, its top 2 m above the flat ground. A slide runs from the top of the platform down to the ground at 30° to the ground, with the 2 m height and the 30° angle marked. The slide's length is not labelled.",
+  "route_reason": "The question is set in a realistic park scene and needs exact measurements (the 2 m height and 30° angle) drawn over it, which is the layered route's purpose.",
+  "must_show": "An illustrated park with grass, trees and a sunny sky, with a wooden play tower on the left whose top is 2 m above the ground. The tower is upright and the ground is flat, so a slanted line from the tower top to the ground can be drawn over it.",
   "must_not_show": [
-    "the length of the slide",
+    "the slide's length",
     "the answer 4 m",
-    "any label or value on the slanted slide line"
+    "any slide or slanted line in the scene (the code draws it)",
+    "any numbers, labels or words"
   ],
   "spec": {
     "overlay": "right_triangle",
-    "scene": "A bright, sunny public park with green grass, a few trees and a blue sky. On the left stands a sturdy vertical play-tower platform with a railing at the top, where children can stand. The ground in front is open and flat. No slide is drawn in the background.",
+    "scene": "A sunny children's playground in a park with green grass, a few trees and a blue sky. On the left stands a wooden play tower with a small platform at its top, and a few children play on the grass nearby. No slide or slanted line is drawn in the scene.",
     "style": "flat, colourful children's book illustration",
     "background": "drawn",
     "units": "m",
     "unknown": "slant",
-    "vertical_object": "play-tower platform",
+    "vertical_object": "play tower",
+    "target": null,
     "dashed": false,
     "base": null,
     "height": 2,
@@ -57,16 +59,28 @@
             "detail": "the drawn angle is 30.0°, matching the figure"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A cartoon landscape shows a metal lookout tower with a circular platform on the left and a leafy tree on the right under a clear blue sky. A brown diagonal beam and a red right triangle are drawn over the grass, with labels for the angle, the unknown side, and the tree's height.",
-            "cost": 0.0004868,
-            "fix": "redraw"
+            "detail": "A cartoon playground with a wooden lookout tower on the left and a tall wooden pole on the right, joined by a zipline wire. A brown measurement triangle with a 30° angle, a red right-angle marker, and labels \"?\" and \"2 m\" is drawn over the grass and pond.",
+            "fix": "redraw",
+            "cost": 0.000364
           },
           {
             "name": "overlay_aligned",
             "result": "fail",
-            "detail": "the figure does not line up with the scene; trying a new generated scene",
+            "detail": "the figure does not line up with the scene",
             "fix": "redraw"
           },
           {
@@ -77,15 +91,15 @@
           },
           {
             "name": "no_visible_defects",
-            "result": "fail",
-            "detail": "the judge sees drawing errors: [\"The brown diagonal line passes through the base of the tower's legs instead of reaching the platform.\", \"The red triangle's vertical side is placed at the tree rather than the tower, so the figure does not match the tower platform.\"]",
+            "result": "pass",
+            "detail": "the judge sees no drawing errors",
             "fix": "redraw"
           }
         ],
-        "cost": 0.0004868,
+        "cost": 0.000364,
         "redraw": true
       },
-      "cost_usd": 0.0037626960000000003
+      "cost_usd": 0.0036926960000000005
     },
     {
       "attempt": 2,
@@ -120,16 +134,29 @@
             "detail": "the drawn angle is 30.0°, matching the figure"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A park scene with a tall ladder-and-platform play tower on the left and trees, benches, and grass around it. A red-and-brown right triangle is overlaid on the grass, with its base near the bottom of the image and its vertical side on the right.",
-            "cost": 0.00033830000000000004,
-            "fix": "redraw"
+            "detail": "A cartoon park with a wooden play tower and staircase, trees, and several children on grass. A brown-red right triangle is overlaid, with its base along the bottom ground line, a 30° angle at the left, a vertical side of 2 m, and a question mark on the slanted side.",
+            "fix": "redraw",
+            "cost": 0.0004915
           },
           {
             "name": "overlay_aligned",
             "result": "fail",
-            "detail": "the figure does not line up with the scene; set background to drawn to use a plain drawn scene"
+            "detail": "the figure does not line up with the scene",
+            "fix": "redraw"
           },
           {
             "name": "no_text_in_scene",
@@ -139,20 +166,20 @@
           },
           {
             "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: ['The slanted line of the triangle passes through the staircase of the play tower and over the running green-shirted child, so it overlaps objects it should not.', \"The triangle's base sits near the bottom of the image, well below the tower's base, so the figure does not share the same ground level as the tower.\"]",
             "fix": "redraw"
           }
         ],
-        "cost": 0.00033830000000000004,
-        "redraw": false
+        "cost": 0.0004915,
+        "redraw": true
       },
-      "cost_usd": 0.0028613960000000004
+      "cost_usd": 0.003007796
     },
     {
       "attempt": 3,
-      "plan_reused": false,
-      "repair_feedback": "Your previous plan for this question failed these checks:\n- overlay_aligned: the figure does not line up with the scene; set background to drawn to use a plain drawn scene\n\nYour previous plan was:\n{\n  \"route\": \"layered\",\n  \"spec\": {\n    \"overlay\": \"right_triangle\",\n    \"scene\": \"A bright, sunny public park with green grass, a few trees and a blue sky. On the left stands a sturdy vertical play-tower platform with a railing at the top, where children can stand. The ground in front is open and flat. No slide is drawn in the background.\",\n    \"style\": \"flat, colourful children's book illustration\",\n    \"background\": \"generated\",\n    \"units\": \"m\",\n    \"unknown\": \"slant\",\n    \"vertical_object\": \"play-tower platform\",\n    \"dashed\": false,\n    \"base\": null,\n    \"height\": 2,\n    \"slant\": null,\n    \"angle\": 30\n  }\n}\n\nWrite a corrected plan that fixes these problems. Never change values given in the image notes just to make a check pass. Reply with the full JSON plan only.",
+      "plan_reused": true,
+      "repair_feedback": null,
       "verification": {
         "passed": true,
         "checks": [
@@ -185,10 +212,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0006653
+      "cost_usd": 0.0
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.007289
+  "cost_usd": 0.0067
 }

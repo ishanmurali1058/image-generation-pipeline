@@ -1,17 +1,16 @@
 {
   "id": "M-06",
   "route": "chart",
-  "route_reason": "The question asks the student to read exact values from a line graph, so the graph must be drawn precisely from the given data.",
-  "must_show": "A line graph of body temperature in degrees Celsius against time of day, with points at 9 am, 10 am, 11 am, 12 noon and 1 pm, joined by straight line segments. The y-axis runs from 36 to 39 in steps of 0.5, with gridlines, and the x-axis is labelled with the times. The data points follow the values in image_notes so the highest point is visible at 11 am.",
+  "route_reason": "The question asks the student to read values from a line graph, so the chart must be drawn exactly from the given data.",
+  "must_show": "A line graph titled 'Patient's Body Temperature Over Time', with time of day on the x-axis (9 am, 10 am, 11 am, 12 noon, 1 pm) and temperature in degrees Celsius on the y-axis from 36 to 39 in steps of 0.5. The line joins the five hourly points at 37.0, 37.8, 38.6, 38.2 and 37.6.",
   "must_not_show": [
-    "the answer 11 am highlighted or marked as the peak",
-    "numeric data labels on the points",
-    "any arrow, circle or annotation pointing to the highest temperature"
+    "any text or label that states which time had the highest temperature",
+    "any text that gives the peak value or the answer option"
   ],
   "spec": {
     "chart_type": "line",
-    "title": "Patient's body temperature recorded every hour",
-    "x_label": "Time of day",
+    "title": "Patient's Body Temperature Over Time",
+    "x_label": "Time",
     "y_label": "Temperature (°C)",
     "labels": [
       "9 am",
@@ -79,10 +78,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.000692
+      "cost_usd": 0.0006726
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000692
+  "cost_usd": 0.000673
 }

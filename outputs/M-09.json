@@ -1,12 +1,13 @@
 {
   "id": "M-09",
   "route": "geometry",
-  "route_reason": "The figure is a plain triangle made only of lines and vertices, with tick marks and one given angle, so the geometry route fits.",
-  "must_show": "An isosceles triangle ABC with vertices A (top), B (bottom left) and C (bottom right). Sides AB and AC carry matching tick marks to show they are equal. Angle A is marked as 50°. Angle B is marked with a question mark. No side lengths are shown.",
+  "route_reason": "The figure is a plain triangle made only of lines and points, and the question asks for an angle in that triangle, which the geometry route supports.",
+  "must_show": "Isosceles triangle ABC with vertices A, B and C. Sides AB and AC are drawn equal, marked with matching tick marks and no length values. Angle A is marked as 50°. Angle B is marked with a question mark. Angle C is unmarked.",
   "must_not_show": [
-    "the value of angle B (65°)",
+    "the value of angle B",
     "the value of angle C",
-    "any side lengths"
+    "any side length values",
+    "the answer 65°"
   ],
   "spec": {
     "shape": "triangle",
@@ -51,7 +52,7 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.000554
+      "cost_usd": 0.0005151
     },
     {
       "attempt": 2,
@@ -94,7 +95,7 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0006902999999999999
+      "cost_usd": 0.0007819000000000001
     },
     {
       "attempt": 3,
@@ -117,12 +118,12 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0005872999999999999
+      "cost_usd": 0.0005929
     }
   ],
   "status": "flagged",
   "flag_reason": [
     "the givens do not fix the triangle's shape (need two angles, three sides, or two sides and the angle between them)"
   ],
-  "cost_usd": 0.001832
+  "cost_usd": 0.00189
 }

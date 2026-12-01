@@ -1,12 +1,12 @@
 {
   "id": "S-04",
   "route": "circuit",
-  "route_reason": "The question asks for the equivalent resistance of a parallel circuit, which is a calculation that needs an exact electric circuit diagram.",
-  "must_show": "A battery connected to two resistors wired in parallel, one branch labelled R1 = 6 Ω and the other labelled R2 = 3 Ω, with both branches joining the same two points on the battery's wires.",
+  "route_reason": "The question asks for the equivalent resistance of two resistors in parallel, which is a circuit diagram with a parallel section.",
+  "must_show": "A battery connected to two resistors wired in parallel: R1 (6 Ω) on one branch and R2 (3 Ω) on the other, both branches joining the same two points on the battery's wires. Each resistor is labelled with its value.",
   "must_not_show": [
     "the total resistance of the parallel combination",
-    "the value 2 Ω",
-    "the answer options"
+    "the answer 2 Ω",
+    "any other resistance value not given in the question"
   ],
   "spec": {
     "source": {
@@ -80,7 +80,7 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.000565
+      "cost_usd": 0.0005651
     }
   ],
   "status": "accepted",

@@ -1,12 +1,12 @@
 {
   "id": "S-02",
   "route": "circuit",
-  "route_reason": "The question asks how a parallel branch behaves when another branch fails, which needs an exact circuit diagram with correct component connections.",
-  "must_show": "A circuit diagram with a cell, a closed switch S in the main wire, and bulbs B1 and B2 connected in parallel between the same two junction points, each bulb on its own branch. Both bulbs are intact.",
+  "route_reason": "The question is about how a parallel bulb behaves when another bulb fails, which requires an exact electric circuit diagram.",
+  "must_show": "A circuit diagram with a cell, a closed switch S in the main wire, and bulbs B1 and B2 connected in parallel between the same two junctions. Both bulbs are labelled and drawn as intact, unbroken bulbs.",
   "must_not_show": [
-    "any sign that B1 has fused or been removed",
-    "the outcome for bulb B2",
-    "the answer option text"
+    "any indication that B1 has fused or is broken",
+    "any glowing or non-glowing state of B2 after B1 fuses",
+    "the answer text"
   ],
   "spec": {
     "source": {
@@ -86,10 +86,10 @@
         "cost": 0.0,
         "redraw": false
       },
-      "cost_usd": 0.0006313
+      "cost_usd": 0.0006304000000000001
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.000631
+  "cost_usd": 0.00063
 }

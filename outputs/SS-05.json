@@ -1,15 +1,16 @@
 {
   "id": "SS-05",
   "route": "layered",
-  "route_reason": "The question uses a realistic village scene whose exact dimensions must be read from a grid drawn over it, which is the layered route's grid overlay.",
-  "must_show": "An aerial view of a village playground, 60 m by 50 m, with swings, a climbing frame, a sandpit, trees and a footpath, with a grid of 10 m squares (6 columns by 5 rows) drawn over the whole playground.",
+  "route_reason": "The playground is a realistic scene that needs an exact grid drawn on top so the student can count the 10 m squares to find the area.",
+  "must_show": "An aerial top-down view of a village playground, 60 m by 50 m, with swings, a see-saw, a sandpit, grass and trees, with a grid of 6 by 5 squares (each 10 m by 10 m) drawn over the whole playground so the student can count the squares.",
   "must_not_show": [
-    "the total area of the playground",
-    "the answer options or any numbers other than the grid itself"
+    "the area value (3000 m² or any area total)",
+    "the answer options",
+    "any numbers, labels or dimension text on the plan"
   ],
   "spec": {
     "overlay": "grid",
-    "scene": "Aerial view of a village playground with green grass, a sandpit, swings, a climbing frame, a few trees around the edge, and a dirt footpath leading to the gate. Children's play equipment is seen from above.",
+    "scene": "Aerial top-down view of a village playground in a rural Indian village: green grass, a row of swings, a see-saw, a sandpit with a wooden border, a few shade trees around the edges, and a dirt path along one side. Plain, clear plan-style composition with no people shown in close detail.",
     "style": "flat, colourful children's book illustration",
     "background": "generated",
     "units": "m",
@@ -18,7 +19,7 @@
     "rows": 5,
     "square_size": 10
   },
-  "attempts": 3,
+  "attempts": 2,
   "attempt_log": [
     {
       "attempt": 1,
@@ -43,16 +44,29 @@
             "detail": "every value appears in the image notes"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "A top-down view of a park with a large sand area, a wooden bridge at the bottom, a playground with a slide and climbing frame on the right, and trees and grass around the edges. A reddish rectangular grid is overlaid on the scene, with each square labeled as 10 m by 10 m.",
-            "cost": 0.0003376,
-            "fix": "redraw"
+            "detail": "A top-down view of a park with a sandy play area containing a wooden structure on the left, a brown mound, and an orange cross-shaped item on the right. Green grass, trees, a curved dirt path, and a wooden fence surround it, and a red-bordered grid overlays the central playground area.",
+            "fix": "redraw",
+            "cost": 0.0004306
           },
           {
             "name": "overlay_aligned",
             "result": "pass",
-            "detail": "the figure lines up with the scene"
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
           },
           {
             "name": "no_text_in_scene",
@@ -62,70 +76,18 @@
           },
           {
             "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
+            "result": "fail",
+            "detail": "the judge sees drawing errors: ['The small figure near the right-hand path is indistinct and hard to read as a person']",
             "fix": "redraw"
           }
         ],
-        "cost": 0.0003376,
+        "cost": 0.0004306,
         "redraw": true
       },
-      "cost_usd": 0.0033562960000000004
+      "cost_usd": 0.0035068960000000002
     },
     {
       "attempt": 2,
-      "plan_reused": true,
-      "repair_feedback": null,
-      "verification": {
-        "passed": false,
-        "checks": [
-          {
-            "name": "spec_format",
-            "result": "pass",
-            "detail": "the spec is a valid layered figure"
-          },
-          {
-            "name": "answer_consistency",
-            "result": "pass",
-            "detail": "the area worked out from the figure is 3000, matching the answer '3000 m²'"
-          },
-          {
-            "name": "values_match_notes",
-            "result": "pass",
-            "detail": "every value appears in the image notes"
-          },
-          {
-            "name": "judge_description",
-            "result": "pass",
-            "detail": "A top-down view of a sandy playground with a swing set, a wooden play structure, a green climbing frame, and two small children near the center. A dark grid of 10 m squares is overlaid on the scene, with a fence and path at the bottom.",
-            "cost": 0.0003021,
-            "fix": "redraw"
-          },
-          {
-            "name": "overlay_aligned",
-            "result": "pass",
-            "detail": "the figure lines up with the scene"
-          },
-          {
-            "name": "no_text_in_scene",
-            "result": "fail",
-            "detail": "the judge sees text in the scene: 'Each square is 10 m × 10 m'",
-            "fix": "redraw"
-          },
-          {
-            "name": "no_visible_defects",
-            "result": "pass",
-            "detail": "the judge sees no drawing errors",
-            "fix": "redraw"
-          }
-        ],
-        "cost": 0.0003021,
-        "redraw": true
-      },
-      "cost_usd": 0.0026613960000000003
-    },
-    {
-      "attempt": 3,
       "plan_reused": true,
       "repair_feedback": null,
       "verification": {
@@ -147,16 +109,29 @@
             "detail": "every value appears in the image notes"
           },
           {
+            "name": "safety",
+            "result": "pass",
+            "detail": "the safety checker did not flag the scene",
+            "fix": "redraw"
+          },
+          {
+            "name": "scene_not_blank",
+            "result": "pass",
+            "detail": "the scene is a real picture",
+            "fix": "redraw"
+          },
+          {
             "name": "judge_description",
             "result": "pass",
-            "detail": "An aerial view of a playground with a yellow swing set, a sandpit containing two toy shovels, a ladder, a small shed, and a wooden bench or structure near the bottom edge. A dark red rectangle divided into a 5 by 4 grid is drawn over the play area, with the lawn, trees, and a curving path around it.",
-            "cost": 0.0004091,
-            "fix": "redraw"
+            "detail": "An aerial view of a park playground with a sandpit, a swing set, red benches, a red spring rider, and trees on green grass. A dark red rectangle with a 10 m grid is overlaid on the scene, enclosing the playground area.",
+            "fix": "redraw",
+            "cost": 0.0003771
           },
           {
             "name": "overlay_aligned",
             "result": "pass",
-            "detail": "the figure lines up with the scene"
+            "detail": "the figure lines up with the scene",
+            "fix": "redraw"
           },
           {
             "name": "no_text_in_scene",
@@ -171,13 +146,13 @@
             "fix": "redraw"
           }
         ],
-        "cost": 0.0004091,
+        "cost": 0.0003771,
         "redraw": false
       },
-      "cost_usd": 0.0027683960000000002
+      "cost_usd": 0.0027363960000000003
     }
   ],
   "status": "accepted",
   "flag_reason": null,
-  "cost_usd": 0.008786
+  "cost_usd": 0.006243
 }
